@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.30</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.31</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,9 +21,10 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.30 build** adds the **Hor./Ver.** button to the View toolbar and its Customize Toolbar
-checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon and
-version number in every documentation title. The 1.1.28 build adds **Rotate Clockwise, Flip
+The **1.1.31 build** keeps each player's bowl fixed to their seat when the board is flipped or
+rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View toolbar and its Customize
+Toolbar checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon
+and version number in every documentation title. The 1.1.28 build adds **Rotate Clockwise, Flip
 Horizontally, Flip Vertically and Reset Board** to the View toolbar, with new icons and checkboxes
 in **Options → Customize Toolbar → View Toolbar…**. The 1.1.27 build adds Play and View toolbars under Customize, with Auto Play, Pass,
 Delete, Estimate, Score, Zoom Out/In and Full Screen. The 1.1.26 build moves the toolbar
@@ -69,6 +70,16 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.31
+
+Released 2026-11-29. The Windows artifacts are `MultiGo-Neo-1.1.31-setup.exe` and
+`MultiGo-Neo-1.1.31-portable.exe`, plus `MultiGo-Neo-1.1.31-web.zip` for the browser build.
+
+- **Bowls stay with the players** — when the board is flipped horizontally, flipped vertically or
+  rotated, the **BLACK** and **WHITE** seat labels and their bowls no longer move. The bottom
+  player's bowl remains at their lower-right, and the top player's remains at their right beside
+  the top edge. Board transforms now redraw only the stones and marks.
 
 ### Version 1.1.30
 
@@ -211,7 +222,7 @@ Released 2026-11-26. The Windows artifacts are `MultiGo-Neo-1.1.20-setup.exe` an
 - **Bowl sides follow the player seats** — in the default layout the bottom player's bowl is on
   the screen's right and the top player's bowl on the screen's left. After **View → Swap Player
   Sides**, White at the bottom gets the right-side bowl and Black at the top gets the left-side
-  bowl. Horizontal board flips still mirror the two bowl columns.
+  bowl. (From 1.1.31 onward, board flips do not move either bowl.)
 
 ### Version 1.1.19
 
@@ -861,8 +872,8 @@ The View menu now provides display-only orientation controls:
 - **Reset Board** (shortcut **G**) restores the identity orientation.
 - The transforms also apply to hit testing, stone/marker positions, coordinates, dim rectangles,
   arrows and move numbers. They do not modify the SGF or mark it dirty.
-- Bowl covers follow a **horizontal or vertical flip**. Rotation does not move them: the players
-  stay seated at the same screen edges.
+- Bowl covers stay with their player seats and are **not affected by rotation, horizontal flips
+  or vertical flips**. Only **View → Swap Player Sides** changes which side owns which bowl.
 
 ![A 5×9 board rotated clockwise to 9×5](preview/preview-board-rotate.png)
 
@@ -1021,8 +1032,8 @@ way, and the editor does the arithmetic.
   Sides** flips the seating and therefore the bowls. The words **BLACK** and **WHITE** are
   shown at the bottom and top of the board pane so the seating is always legible, even when the
   bowls are hidden. New games and opened SGFs reset to Black at the bottom and the default
-  unrotated, unflipped orientation; the bowls follow later horizontal/vertical flips but not
-  rotation. Bowls stay beside the board when the pane
+  unrotated, unflipped orientation; board flips and rotation never move the bowls or the seat
+  labels. Bowls stay beside the board when the pane
   resizes and fall back to the board corners when there is no outer room. They are drawn
   **top-down**: captured stones are stacked in the bowl (White's stones in the black bowl,
   Black's in the white one), with 3D shading and shadows. No number is printed in the bowl — the
@@ -1444,7 +1455,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.30-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.31-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1452,7 +1463,7 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.30-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.31-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
@@ -1577,9 +1588,9 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.30-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.30-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.30-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.31-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.31-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.31-web.zip` — portable web build, written by `npm run dist:web`.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 

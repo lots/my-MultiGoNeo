@@ -356,6 +356,11 @@ const flips = await evaluate(`(() => {
   document.querySelector('[data-action="reset-board"]').click();
   return { before, horizontal, both, reset, rotated };
 })()`)
+const bowlsFixed = (state) => state.blackBelow && state.blackRight
+  && state.whiteAbove && state.whiteLeft
+if (![flips.before, flips.horizontal, flips.both, flips.reset, flips.rotated].every(bowlsFixed)) {
+  errors.push(`Bowl positions changed after board transform: ${JSON.stringify(flips)}`)
+}
 await shot('preview/preview-count-japanese.png')
 
 // Toggle the lone white stone at (1,7) with a real mouse click on the board.
