@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.31</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.32</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,9 +21,10 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.31 build** keeps each player's bowl fixed to their seat when the board is flipped or
-rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View toolbar and its Customize
-Toolbar checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon
+The **1.1.32 build** makes the menu and tool bars switch automatically to one-row scrolling on
+phones and very narrow windows. The 1.1.31 build keeps each player's bowl fixed to their seat
+when the board is flipped or rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View
+toolbar and its Customize Toolbar checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon
 and version number in every documentation title. The 1.1.28 build adds **Rotate Clockwise, Flip
 Horizontally, Flip Vertically and Reset Board** to the View toolbar, with new icons and checkboxes
 in **Options → Customize Toolbar → View Toolbar…**. The 1.1.27 build adds Play and View toolbars under Customize, with Auto Play, Pass,
@@ -70,6 +71,18 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.32
+
+Released 2026-11-29. The Windows artifacts are `MultiGo-Neo-1.1.32-setup.exe` and
+`MultiGo-Neo-1.1.32-portable.exe`, plus `MultiGo-Neo-1.1.32-web.zip` for the browser build.
+
+- **Automatic one-row scrolling bars** — at **820 px or narrower**, the menu bar and main toolbar
+  switch to Scrolling mode automatically. Each stays exactly one row high and scrolls
+  horizontally, reclaiming the former wrapping rows for the goban. This applies to the Electron
+  window and to a narrow browser.
+- Wider windows keep the remembered **Wrapping/Scrolling** choice from **View → Scroll Menu and
+  Tool Bars**. That toggle is disabled while the automatic narrow-screen mode is active.
 
 ### Version 1.1.31
 
@@ -343,11 +356,11 @@ Released 2026-11-14. The Windows artifacts are `MultiGo-Neo-1.1.9-setup.exe` and
 - **Node names** — the 1.1.7 editable `N` labels remain available from the tree.
 - **Resizable window** — the Electron minimum is now **360×480**, so the OS window can reach the
   phone layout instead of stopping at 960×640.
-- **Wrapping menu and tool bars** — the default mode wraps when the top menu labels no longer fit
-  on one line (for example Options and Help at 390 px). The toolbar wraps the same way into
-  additional rows at narrow widths.
-- **Scrolling mode** — **View → Scroll Menu and Tool Bars** instead keeps each bar on one row and
-  adds a horizontal scrollbar. Popups stay fixed below the complete bar, and the choice persists.
+- **Narrow-screen scrolling bars** — at **820 px or narrower** the menu bar and toolbar
+  automatically stay on one row each and scroll horizontally, so wrapping never consumes board
+  height. Wider windows keep the remembered wrapping/scrolling choice.
+- **Scrolling mode** — **View → Scroll Menu and Tool Bars** forces one-row bars on wider windows.
+  Popups stay fixed below the complete bar, and the choice persists.
 - **Slightly shorter chrome** — the menu row is **36 px** (was 49) and the toolbar row is
   **41 px** (was 46), leaving more height for the board.
 - **Node name and Variations panels** — two collapsible sections sit directly above the Game
@@ -1121,9 +1134,9 @@ a 32 px header, one panel is open at a time (Game Tree by default), and the open
 remaining height. Go bowls are hidden in portrait; the layout returns to the remembered
 landscape proportions, with bowls, when the window grows again. The desktop window can be
 resized down to **360×480**, matching the phone layout, instead of stopping at 960×640.
-When the menu labels no longer fit, the menu bar wraps onto a second row rather than clipping;
-popup menus still open below the complete bar. The toolbar also wraps into extra rows. Menu rows
-are 49 px and toolbar rows are 41 px, roughly 10% shorter than before.
+At **820 px or narrower**, the menu bar and toolbar each collapse to a single horizontally
+scrolling row, keeping the maximum height for the goban. Wider windows wrap when needed. Popup
+menus still open below the complete bar. The menu row is 36 px and the toolbar row 41 px.
 
 ![Portrait workspace at 980×900](preview/preview-portrait.png)
 
@@ -1455,7 +1468,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.31-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.32-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1463,7 +1476,7 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.31-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.32-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
@@ -1588,9 +1601,9 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.31-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.31-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.31-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.32-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.32-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.32-web.zip` — portable web build, written by `npm run dist:web`.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 

@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.31</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.32</span>
 
 **Last updated 2026-11-29**
 
@@ -123,7 +123,7 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 | Show Info Tabs / Node Name / Variations / Game Tree / Messages | Independent sidebar section visibility |
 | Responsive Layout | Automatic portrait/desktop layout below 1120 px |
 | Hor./Ver. | Force vertical (checked) or horizontal layout; also on the View toolbar |
-| Scroll Menu and Tool Bars | One-row scrolling bars instead of wrapping |
+| Scroll Menu and Tool Bars | One-row scrolling bars instead of wrapping; forced automatically at ≤820 px |
 | Reset Panel Layout | Restores the default splitter positions |
 
 ### 2.6 Tools

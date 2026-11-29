@@ -228,8 +228,12 @@ const portraitMobile = await evaluate(`(() => {
     menubarHeight: Math.round(document.querySelector('.menubar').getBoundingClientRect().height),
     toolbarRows: new Set([...document.querySelectorAll('.toolbar .tool')].map((item) => item.getBoundingClientRect().top)).size,
     toolbarHeight: Math.round(document.querySelector('.toolbar').getBoundingClientRect().height),
+    scrollMode: document.querySelector('.app').classList.contains('bars-scroll'),
   };
 })()`)
+if (portraitMobile.menuRows !== 1 || portraitMobile.toolbarRows !== 1 || !portraitMobile.scrollMode) {
+  errors.push(`Narrow bars are not single-row scrolling: ${JSON.stringify(portraitMobile)}`)
+}
 await shot('preview-portrait-mobile.png')
 await evaluate(`document.querySelector('[data-action="toggle-bar-overflow"]').click()`)
 await sleep(300)
