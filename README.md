@@ -22,9 +22,9 @@ Options menus now use compact dropdowns, and the toolbar **Coords / Nums** label
 bold when active, dimmed when off.
 
 The **1.1.33 build** keeps menu popups visible on phones and narrow windows, where the scrolling
-bars would otherwise clip them. The **1.1.32 build** makes the menu and tool bars switch automatically to one-row scrolling on
-phones and very narrow windows. The 1.1.31 build keeps each player's bowl fixed to their seat
-when the board is flipped or rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View
+bars would otherwise clip them; tap-to-open is verified in mobile emulation. The 1.1.32 build makes
+the menu and tool bars switch automatically to one-row scrolling on phones and very narrow windows. The 1.1.31 build keeps each player's bowl
+fixed to their seat when the board is flipped or rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View
 toolbar and its Customize Toolbar checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon
 and version number in every documentation title. The 1.1.28 build adds **Rotate Clockwise, Flip
 Horizontally, Flip Vertically and Reset Board** to the View toolbar, with new icons and checkboxes
@@ -79,9 +79,13 @@ Released 2026-11-29. The Windows artifacts are `MultiGo-Neo-1.1.33-setup.exe` an
 `MultiGo-Neo-1.1.33-portable.exe`, plus `MultiGo-Neo-1.1.33-web.zip` for the browser build.
 
 - **Menu popups stay visible when the bars scroll** — with the one-row scrolling bars, the menu
-  bar is a scroll container, and a dropdown anchored inside it was clipped away on phones and
-  narrow windows: tapping **File** opened nothing you could see. Popups are now anchored to the
-  viewport whenever the bars are in scrolling mode, so they open below the bar.
+  bar is a scroll container, and a dropdown anchored inside it could be clipped away on phones
+  and narrow windows: tapping **File** opened nothing visible. Popups are anchored to the viewport
+  in scrolling mode, and opening one temporarily disables the bar's clipping, so the dropdown
+  opens below the bar.
+- **Phone tap test** — a 390×844 mobile-emulation tap on **File** and a tap on the partially
+  visible **Options** trigger both open a dropdown fully inside the viewport.
+- The 1.1.32 automatic one-row bars and all earlier fixes remain.
 
 ### Version 1.1.32
 
@@ -1153,6 +1157,8 @@ menus still open below the complete bar. The menu row is 36 px and the toolbar r
 
 ![Phone portrait workspace at 390×844](preview/preview-portrait-mobile.png)
 
+![Phone menu dropdown opened from the one-row scrolling menu bar](preview/preview-portrait-menu.png)
+
 ![Scrolling mode keeps both bars on one row](preview/preview-portrait-scrollbars.png)
 
 ![Portrait accordion with the Info panel open](preview/preview-portrait-accordion.png)
@@ -1479,7 +1485,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.32-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.33-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1487,7 +1493,7 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.32-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.33-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
@@ -1612,9 +1618,9 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.32-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.32-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.32-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.33-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.33-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.33-web.zip` — portable web build, written by `npm run dist:web`.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 
