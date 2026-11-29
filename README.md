@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.32</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.33</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,7 +21,8 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.32 build** makes the menu and tool bars switch automatically to one-row scrolling on
+The **1.1.33 build** keeps menu popups visible on phones and narrow windows, where the scrolling
+bars would otherwise clip them. The **1.1.32 build** makes the menu and tool bars switch automatically to one-row scrolling on
 phones and very narrow windows. The 1.1.31 build keeps each player's bowl fixed to their seat
 when the board is flipped or rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View
 toolbar and its Customize Toolbar checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon
@@ -71,6 +72,16 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.33
+
+Released 2026-11-29. The Windows artifacts are `MultiGo-Neo-1.1.33-setup.exe` and
+`MultiGo-Neo-1.1.33-portable.exe`, plus `MultiGo-Neo-1.1.33-web.zip` for the browser build.
+
+- **Menu popups stay visible when the bars scroll** — with the one-row scrolling bars, the menu
+  bar is a scroll container, and a dropdown anchored inside it was clipped away on phones and
+  narrow windows: tapping **File** opened nothing you could see. Popups are now anchored to the
+  viewport whenever the bars are in scrolling mode, so they open below the bar.
 
 ### Version 1.1.32
 

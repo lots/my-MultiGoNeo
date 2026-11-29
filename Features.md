@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.32</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.33</span>
 
 **Updated:** 2026-11-29 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.32](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.32)
 
