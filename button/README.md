@@ -26,10 +26,10 @@ runs; every other folder is regenerated from `src/index.html`.
 - **main-toolbar/file** (3): New game, Open SGF, Save SGF
 - **main-toolbar/history** (3): Undo, Redo, Edit mode
 - **main-toolbar/navigation** (6): Root node, Fast rewind, Parent node, First child, Fast forward, End of variation
-- **main-toolbar/game** (5): Auto play, Pass, Delete move, Estimate, Score
+- **main-toolbar/game** (6): Auto play, Toggle Black/White, Pass, Delete move, Estimate, Score
 - **main-toolbar/display** (2): Coords, Nums
 - **main-toolbar/view** (8): Zoom out, Zoom in, Rotate clockwise, Flip horizontally, Flip vertically, Reset board, Toggle full screen, Hor./Ver.
-- **edit-toolbar/stones** (4): Toggle Black/White, Black stone, White stone, Erase stone
+- **edit-toolbar/stones** (3): Black stone, White stone, Erase stone
 - **edit-toolbar/marks** (9): Cross, Triangle, Square, Circle, Line, Arrow, Dim area, Label, Number
 - **edit-toolbar/colors** (7): Theme colour, Black, White, Red, Yellow, Blue, Green
 - **edit-toolbar/turn** (1): Turn
@@ -58,6 +58,7 @@ runs; every other folder is regenerated from `src/index.html`.
 | main-toolbar | navigation | Fast forward | icon | fast-next | icon.svg |
 | main-toolbar | navigation | End of variation | icon | last | icon.svg |
 | main-toolbar | game | Auto play | icon | toggle-autoplay | icon.svg |
+| main-toolbar | game | Toggle Black/White | icon | toggle-turn | icon.svg |
 | main-toolbar | game | Pass | text | pass | — |
 | main-toolbar | game | Delete move | icon | delete-node | icon.svg |
 | main-toolbar | game | Estimate | icon | estimate | icon.svg |
@@ -72,7 +73,6 @@ runs; every other folder is regenerated from `src/index.html`.
 | main-toolbar | view | Reset board | icon | reset-board | icon.svg |
 | main-toolbar | view | Toggle full screen | icon | toggle-fullscreen | icon.svg |
 | main-toolbar | view | Hor./Ver. | icon | toggle-hor-ver | icon.svg |
-| edit-toolbar | stones | Toggle Black/White | icon | toggle-stone-color | icon.svg |
 | edit-toolbar | stones | Black stone | icon | stone_1 | icon.svg |
 | edit-toolbar | stones | White stone | icon | stone_-1 | icon.svg |
 | edit-toolbar | stones | Erase stone | icon | erase | icon.svg |

@@ -531,7 +531,7 @@
     ['play', 'Play Toolbar'],
     ['view', 'View Toolbar'],
   ];
-  const TOOLBAR_PLAY_ACTIONS = new Set(['toggle-autoplay', 'pass', 'delete-node', 'estimate', 'score']);
+  const TOOLBAR_PLAY_ACTIONS = new Set(['toggle-autoplay', 'toggle-turn', 'pass', 'delete-node', 'estimate', 'score']);
   const TOOLBAR_VIEW_ACTIONS = new Set(['zoom-out', 'zoom-in', 'rotate-cw', 'flip-h', 'flip-v', 'reset-board', 'toggle-fullscreen', 'toggle-hor-ver']);
   const TOOLBAR_TRAVERSE_ACTIONS = new Set(['first', 'fast-prev', 'prev', 'next', 'fast-next', 'last']);
   const TOOLBAR_OPTION_ACTIONS = new Set(['toggle-coords', 'toggle-numbers']);
@@ -3993,6 +3993,7 @@
     const autoIcon = toolAutoPlay.querySelector('use');
     if (autoIcon) autoIcon.setAttribute('href', autoPlaying ? '#i-pause' : '#i-autoplay');
     toolPass.disabled = readOnly || edit;
+    $('#tool-toggle-turn').disabled = readOnly || edit;
     toolEdit.disabled = readOnly;
     toolEdit.setAttribute('aria-pressed', String(edit && !readOnly));
     editbar.hidden = readOnly || !edit;
@@ -5919,7 +5920,6 @@
     estimate: () => toggleCountMode('estimate'),
     score: () => toggleCountMode('score'),
     'toggle-bowls': toggleGoBowls,
-    'toggle-stone-color': toggleStoneColor,
     'toggle-auto-layout': toggleAutoLayout, 'toggle-hor-ver': toggleHorizontalVertical,
     'toggle-bar-overflow': toggleBarOverflow,
     'copy-position-link': copyPositionLink,

@@ -158,11 +158,11 @@ section. Click the **Customize Toolbar** row in the Options menu to expand the s
 checkbox shows/hides one button:
 
 - **Main** — New, Open, Save, Undo, Redo, Edit mode.
-- **Edit** — Toggle Black/White, black/white/erase stones (marked **B**/**W**), cross, triangle, square, circle, line, arrow, dim, label,
+- **Edit** — black/white/erase stones (marked **B**/**W**), cross, triangle, square, circle, line, arrow, dim, label,
   number, theme/black/white/red/yellow/blue/green colours and Player to Move.
 - **Option** — Show coordinates, Show move numbers, Board Size.
 - **Traverse** — Root, Fast rewind, Parent, First child, Fast forward, End (navigation only).
-- **Play** — Auto play, Pass, Delete move, Estimate, Score.
+- **Play** — Auto play, Toggle Black/White, Pass, Delete move, Estimate, Score.
 - **View** — Zoom out, Zoom in, Rotate clockwise, Flip horizontally, Flip vertically, Reset board,
   Toggle full screen, Hor./Ver.
 

@@ -1,0 +1,19 @@
+{
+  "area": "main-toolbar",
+  "group": "game",
+  "groupTitle": "Game actions",
+  "slug": "toggle-turn",
+  "label": "Toggle Black/White",
+  "purpose": "Switch who plays next.",
+  "kind": "icon",
+  "selector": "[data-action=\"toggle-turn\"]",
+  "title": "Toggle Black/White",
+  "ariaLabel": "Toggle who plays next",
+  "className": "tool",
+  "action": "toggle-turn",
+  "tool": null,
+  "shortcut": null,
+  "icon": "icon.svg",
+  "color": null,
+  "source": "src/index.html [data-action=\"toggle-turn\"]"
+}

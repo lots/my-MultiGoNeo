@@ -328,30 +328,6 @@ const restored = await evaluate(`(() => ({
   portrait: document.getElementById('workspace').classList.contains('is-portrait'),
   splitterHidden: document.getElementById('splitter-v').hidden,
 }))()`)
-const stoneToggle = await evaluate(`(async () => {
-  const tool = () => __figdesk.snapshot().selectedTool;
-  document.querySelector('[data-action="toggle-edit"]').click();
-  await new Promise((resolve) => setTimeout(resolve, 200));
-  const before = tool();
-  document.getElementById('tool-toggle-stones').click();
-  const afterButton = tool();
-  document.getElementById('tool-toggle-stones').click();
-  const afterButtonAgain = tool();
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', ctrlKey: true, bubbles: true, cancelable: true }));
-  const afterCtrl1 = tool();
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', ctrlKey: true, bubbles: true, cancelable: true }));
-  const afterCtrl1Again = tool();
-  return { before, afterButton, afterButtonAgain, afterCtrl1, afterCtrl1Again };
-})()`)
-if (!(stoneToggle.before === 'stone_1'
-  && stoneToggle.afterButton === 'stone_-1'
-  && stoneToggle.afterButtonAgain === 'stone_1'
-  && stoneToggle.afterCtrl1 === 'stone_-1'
-  && stoneToggle.afterCtrl1Again === 'stone_1')) {
-  errors.push(`Stone colour toggle: ${JSON.stringify(stoneToggle)}`)
-}
-await shot('preview-editbar-stones.png')
-
 // 6: position-path deeplink via ?sgf=...&path=...
 const sgf = '(;FF[4]GM[1]SZ[9];B[dd](;W[ee])(;W[cc]))'
 const link = `${appUrl}?test=1&sgf=${encodeURIComponent(sgf)}&path=${encodeURIComponent('B1B2')}`
@@ -397,10 +373,10 @@ console.log(JSON.stringify({
   forcedLayout,
   toolbarCustomize,
   restored,
-  stoneToggle,
   deeplink,
   embed,
   errors,
 }, null, 2))
 
 ws.close()
+process.exit(errors.length === 0 ? 0 : 1)

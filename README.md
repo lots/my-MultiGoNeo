@@ -21,8 +21,8 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.34 build** adds the **Toggle Black/White** stone-tool button, **B/W** labels on the stone
-buttons, a movable separator in vertical mode and the corrected **Ctrl+1** colour toggle. The
+The **1.1.34 build** adds the **Toggle Black/White** turn button before Pass, **B/W** labels on the
+stone buttons, a movable separator in vertical mode and the corrected **Ctrl+1** colour toggle. The
 1.1.33 build keeps menu popups visible on phones and narrow windows, where the scrolling bars would
 otherwise clip them; tap-to-open is verified in mobile emulation. The 1.1.32 build makes the menu
 and tool bars switch automatically to one-row scrolling on phones and very narrow windows. The 1.1.31 build keeps each player's bowl
@@ -80,18 +80,19 @@ boards [below](#board-themes-and-responsive-layout).
 Released 2026-12-03. The Windows artifacts are `MultiGo-Neo-1.1.34-setup.exe` and
 `MultiGo-Neo-1.1.34-portable.exe`, plus `MultiGo-Neo-1.1.34-web.zip` for the browser build.
 
-- **Toggle Black/White** — a new Edit-toolbar button before **Add black stone** switches the
-  active stone tool between Black and White. Its icon is the diagonal white/black pair from
-  MultiGo 4.
-- **Ctrl+1 repeats as a toggle** — `Ctrl+1` selects Black when another tool is active; pressing
-  `Ctrl+1` again while a stone tool is active alternates Black ↔ White.
+- **Toggle Black/White** — a new **main-toolbar** button directly before **Pass** switches who
+  plays next (writes `PL`). It is enabled in **Play mode** and disabled in **Edit mode**. Its icon
+  is the diagonal white/black pair from MultiGo 4.
 - **B / W letters** — the Add black stone and Add white stone icons now carry **B** and **W** so
   they remain distinguishable at toolbar size.
+- **Ctrl+1 repeats as a colour toggle** — `Ctrl+1` selects Black when another tool is active;
+  pressing `Ctrl+1` again while a stone tool is active alternates Black ↔ White. This is separate
+  from the turn toggle above.
 - **Movable vertical splitter** — when the right-hand Sidebar moves below the goban, the separator
   line above it can be dragged (or moved with the arrow keys) to trade height between the goban and
   the lower panels. The percentage is remembered and Reset Panel Layout restores 72%.
 
-![Edit toolbar with Toggle Black/White and B/W stone icons](preview/preview-editbar-stones.png)
+![Main toolbar Toggle Black/White before Pass and B/W stone buttons](preview/preview-toolbar-toggle-turn.png)
 
 ### Version 1.1.33
 

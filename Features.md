@@ -10,9 +10,9 @@ full manual live in [README.md](README.md).
 **Status key:** ✅ released · 🧪 verified in source and covered by a check · 📦 packaged in the
 installer, portable build and web zip.
 
-> **Latest (1.1.34): stone-tool toggle, B/W labels and a movable vertical splitter.** The Edit
-> toolbar gains Toggle Black/White, Ctrl+1 alternates stone colours, and vertical mode gets a
-> draggable goban/panel divider. The 1.1.33 menu fix and earlier features remain.
+> **Latest (1.1.34): play-mode turn toggle, B/W labels and a movable vertical splitter.** The main
+> toolbar gains Toggle Black/White before Pass, Ctrl+1 still alternates stone colours, and vertical
+> mode gets a draggable goban/panel divider. The 1.1.33 menu fix and earlier features remain.
 
 ---
 
@@ -55,7 +55,7 @@ installer, portable build and web zip.
 | 30 | Keep the **BLACK/WHITE** seat labels and each player's bowl fixed when the goban is flipped or rotated; place the bowl at each player's lower-right hand. | `positionBowls()` is now seat-only: flips and rotation redraw the board but never mirror or relocate the labels or bowls; the bottom bowl stays lower-right and the top bowl beside the top edge. | ✅🧪📦 | 1.1.31 |
 | 31 | On phones and very narrow browser windows, switch the menu bar and toolbar automatically to one-line scrolling mode to maximize the goban. | At ≤820 px both bars force Scrolling mode, each exactly one row high with horizontal scrolling; the manual toggle is disabled there. Wider windows keep the remembered wrap/scroll choice. | ✅🧪📦 | 1.1.32 |
 | 32 | Fix the phone bug where tapping a main-menu item showed no dropdown. | While a menu is open, the scrolling menubar's clipping is disabled so the fixed popup cannot be hidden by the scroll container. A mobile-emulation touch test confirms the dropdown opens below the bar. | ✅🧪📦 | 1.1.33 |
-| 33 | Add MultiGo's **Toggle Black/White** toolbar button before Add black stone, with a diagonal white/black stone icon. | The new Edit-toolbar button switches the active stone tool between Black and White; its icon is a diagonal white/black pair. | ✅🧪📦 | 1.1.34 |
+| 33 | Add MultiGo's **Toggle Black/White** toolbar button before **Pass**, with a diagonal white/black stone icon, available in Play mode. | The new main-toolbar button writes `PL` to switch who plays next. It is enabled in Play mode and disabled in Edit mode; its icon is a diagonal white/black pair. | ✅🧪📦 | 1.1.34 |
 | 34 | Put **B** and **W** on the Add black stone and Add white stone buttons. | The black icon shows a white **B**, the white icon a dark **W**, so the tools stay distinct at 24 px. | ✅🧪📦 | 1.1.34 |
 | 35 | Make the separator between goban and lower panels draggable in vertical mode. | A portrait-only splitter adjusts the goban height by pointer drag or arrow keys, remembers the percentage, and Reset Panel Layout restores 72%. | ✅🧪📦 | 1.1.34 |
 

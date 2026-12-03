@@ -634,6 +634,9 @@
         <button type="button" class="tool" id="tool-autoplay" data-action="toggle-autoplay" title="Auto play (Space)" aria-label="Auto play" aria-pressed="false">
           <svg class="icon"><use href="#i-autoplay"></use></svg>
         </button>
+        <button type="button" class="tool" id="tool-toggle-turn" data-action="toggle-turn" title="Toggle Black/White" aria-label="Toggle who plays next">
+          <svg class="icon"><use href="#i-toggle-stones"></use></svg>
+        </button>
         <button type="button" class="tool tool-text" id="tool-pass" data-action="pass" title="Pass (P)">Pass</button>
         <button type="button" class="tool" id="tool-delete" data-action="delete-node" title="Delete move (Ctrl+Delete)" aria-label="Delete move">
           <svg class="icon"><use href="#i-delete"></use></svg>
@@ -691,9 +694,6 @@
     <div class="editbar" id="editbar" role="toolbar" aria-label="Edit tools" hidden>
       <span class="editbar-title">Edit</span>
       <div class="tool-group" id="edit-tools">
-        <button type="button" class="tool" id="tool-toggle-stones" data-action="toggle-stone-color" title="Toggle Black/White" aria-label="Toggle black and white stone color">
-          <svg class="icon"><use href="#i-toggle-stones"></use></svg>
-        </button>
         <button type="button" class="tool" data-tool="stone_1" title="Black stone (Ctrl+1)" aria-label="Black stone" aria-pressed="true">
           <svg class="icon"><use href="#i-black"></use></svg>
         </button>

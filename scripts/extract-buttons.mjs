@@ -43,6 +43,7 @@ const SPEC = [
   ['main-toolbar', 'navigation', 'fast-forward', 'action', 'fast-next', 'Fast forward', 'Jump forward quickly.'],
   ['main-toolbar', 'navigation', 'end', 'action', 'last', 'End of variation', 'Jump to the end of the variation.'],
   ['main-toolbar', 'game', 'auto-play', 'action', 'toggle-autoplay', 'Auto play', 'Automatically replay moves.'],
+  ['main-toolbar', 'game', 'toggle-turn', 'action', 'toggle-turn', 'Toggle Black/White', 'Switch who plays next.'],
   ['main-toolbar', 'game', 'pass', 'action', 'pass', 'Pass', 'Play a pass move.'],
   ['main-toolbar', 'game', 'delete-move', 'action', 'delete-node', 'Delete move', 'Delete the current move/node.'],
   ['main-toolbar', 'game', 'estimate', 'action', 'estimate', 'Estimate', 'Estimate territory and score.'],
@@ -59,7 +60,6 @@ const SPEC = [
   ['main-toolbar', 'view', 'toggle-layout', 'action', 'toggle-hor-ver', 'Hor./Ver.', 'Toggle the workspace between horizontal and vertical layout.'],
 
   // Edit toolbar.
-  ['edit-toolbar', 'stones', 'toggle-stones', 'action', 'toggle-stone-color', 'Toggle Black/White', 'Switch the stone tool between black and white.'],
   ['edit-toolbar', 'stones', 'black-stone', 'tool', 'stone_1', 'Black stone', 'Place a black stone.'],
   ['edit-toolbar', 'stones', 'white-stone', 'tool', 'stone_-1', 'White stone', 'Place a white stone.'],
   ['edit-toolbar', 'stones', 'erase-stone', 'tool', 'erase', 'Erase stone', 'Erase a stone.'],
