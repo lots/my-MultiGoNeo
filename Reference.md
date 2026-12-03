@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.33</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.34</span>
 
-**Last updated 2026-11-29**
+**Last updated 2026-12-03**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -158,7 +158,7 @@ section. Click the **Customize Toolbar** row in the Options menu to expand the s
 checkbox shows/hides one button:
 
 - **Main** — New, Open, Save, Undo, Redo, Edit mode.
-- **Edit** — black/white/erase stones, cross, triangle, square, circle, line, arrow, dim, label,
+- **Edit** — Toggle Black/White, black/white/erase stones (marked **B**/**W**), cross, triangle, square, circle, line, arrow, dim, label,
   number, theme/black/white/red/yellow/blue/green colours and Player to Move.
 - **Option** — Show coordinates, Show move numbers, Board Size.
 - **Traverse** — Root, Fast rewind, Parent, First child, Fast forward, End (navigation only).
@@ -198,7 +198,7 @@ commands remain available.
 | Board click | Plays a move; in Edit mode applies the selected stone/mark tool |
 | Board right-click | Removes the current move (`Preferences → Edit → Right-click board removes the current move`) or erases a mark in Edit mode |
 | Coordinate margin click | Toggles normal/double coordinate labels |
-| Drag splitter | Resizes board, sidebar, tree or Message panels |
+| Drag splitter | Resizes board, sidebar, tree or Message panels; in vertical mode the line above the lower panels trades height with the goban |
 
 ---
 
@@ -225,7 +225,7 @@ commands remain available.
 | Copy / paste SGF | `Ctrl+Shift+C` / `Ctrl+Shift+V` |
 | Rotate / flip / reset board | `View` menu; `G` resets |
 | Full screen | `F11` |
-| Edit tools | `Ctrl+1`…`Ctrl+9`; dim `Ctrl+Shift+D` |
+| Edit tools | `Ctrl+1`…`Ctrl+9`; `Ctrl+1` again alternates Black/White stone, dim `Ctrl+Shift+D` |
 | Move while commenting | `Ctrl+Shift+↑/↓` previous/next in branch; `Ctrl+Shift+←/→` switch branch |
 | Estimate / Score | `Ctrl+Shift+E` / `Ctrl+Shift+R` |
 | Zoom in / out | `Ctrl++` / `Ctrl+-` (plus menu) |

@@ -59,6 +59,7 @@ const SPEC = [
   ['main-toolbar', 'view', 'toggle-layout', 'action', 'toggle-hor-ver', 'Hor./Ver.', 'Toggle the workspace between horizontal and vertical layout.'],
 
   // Edit toolbar.
+  ['edit-toolbar', 'stones', 'toggle-stones', 'action', 'toggle-stone-color', 'Toggle Black/White', 'Switch the stone tool between black and white.'],
   ['edit-toolbar', 'stones', 'black-stone', 'tool', 'stone_1', 'Black stone', 'Place a black stone.'],
   ['edit-toolbar', 'stones', 'white-stone', 'tool', 'stone_-1', 'White stone', 'Place a white stone.'],
   ['edit-toolbar', 'stones', 'erase-stone', 'tool', 'erase', 'Erase stone', 'Erase a stone.'],

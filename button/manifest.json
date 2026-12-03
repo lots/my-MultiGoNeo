@@ -1,6 +1,6 @@
 {
   "generatedFrom": "src/index.html",
-  "total": 61,
+  "total": 62,
   "sourceOnly": [
     "main-toolbar/view/toggle-layout/source"
   ],
@@ -565,6 +565,26 @@
       "color": null,
       "source": "src/index.html [data-action=\"toggle-hor-ver\"]",
       "directory": "main-toolbar/view/toggle-layout"
+    },
+    {
+      "area": "edit-toolbar",
+      "group": "stones",
+      "groupTitle": "Stone tools",
+      "slug": "toggle-stones",
+      "label": "Toggle Black/White",
+      "purpose": "Switch the stone tool between black and white.",
+      "kind": "icon",
+      "selector": "[data-action=\"toggle-stone-color\"]",
+      "title": "Toggle Black/White",
+      "ariaLabel": "Toggle black and white stone color",
+      "className": "tool",
+      "action": "toggle-stone-color",
+      "tool": null,
+      "shortcut": null,
+      "icon": "icon.svg",
+      "color": null,
+      "source": "src/index.html [data-action=\"toggle-stone-color\"]",
+      "directory": "edit-toolbar/stones/toggle-stones"
     },
     {
       "area": "edit-toolbar",

@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.33</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.34</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,9 +21,11 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.33 build** keeps menu popups visible on phones and narrow windows, where the scrolling
-bars would otherwise clip them; tap-to-open is verified in mobile emulation. The 1.1.32 build makes
-the menu and tool bars switch automatically to one-row scrolling on phones and very narrow windows. The 1.1.31 build keeps each player's bowl
+The **1.1.34 build** adds the **Toggle Black/White** stone-tool button, **B/W** labels on the stone
+buttons, a movable separator in vertical mode and the corrected **Ctrl+1** colour toggle. The
+1.1.33 build keeps menu popups visible on phones and narrow windows, where the scrolling bars would
+otherwise clip them; tap-to-open is verified in mobile emulation. The 1.1.32 build makes the menu
+and tool bars switch automatically to one-row scrolling on phones and very narrow windows. The 1.1.31 build keeps each player's bowl
 fixed to their seat when the board is flipped or rotated. The 1.1.30 build adds the **Hor./Ver.** button to the View
 toolbar and its Customize Toolbar checklist. The 1.1.29 build adds the **Hor./Ver.** workspace switch and puts the app icon
 and version number in every documentation title. The 1.1.28 build adds **Rotate Clockwise, Flip
@@ -72,6 +74,24 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.34
+
+Released 2026-12-03. The Windows artifacts are `MultiGo-Neo-1.1.34-setup.exe` and
+`MultiGo-Neo-1.1.34-portable.exe`, plus `MultiGo-Neo-1.1.34-web.zip` for the browser build.
+
+- **Toggle Black/White** — a new Edit-toolbar button before **Add black stone** switches the
+  active stone tool between Black and White. Its icon is the diagonal white/black pair from
+  MultiGo 4.
+- **Ctrl+1 repeats as a toggle** — `Ctrl+1` selects Black when another tool is active; pressing
+  `Ctrl+1` again while a stone tool is active alternates Black ↔ White.
+- **B / W letters** — the Add black stone and Add white stone icons now carry **B** and **W** so
+  they remain distinguishable at toolbar size.
+- **Movable vertical splitter** — when the right-hand Sidebar moves below the goban, the separator
+  line above it can be dragged (or moved with the arrow keys) to trade height between the goban and
+  the lower panels. The percentage is remembered and Reset Panel Layout restores 72%.
+
+![Edit toolbar with Toggle Black/White and B/W stone icons](preview/preview-editbar-stones.png)
 
 ### Version 1.1.33
 
@@ -589,6 +609,8 @@ See [Reload, imports and picture export](#reload-imports-and-picture-export),
   `12. AR[aa:ae:red]`. Comments stay in the Comment tab rather than flooding the log.
 - Setup stone tools are toggles: clicking the same colour removes the stone, clicking the
   opposite colour replaces it.
+- **Ctrl+1** selects the Black stone tool; pressing it again while a stone tool is active toggles
+  Black ↔ White. The toolbar **Toggle Black/White** button performs the same switch.
 - Scoring is manual and lives in [Estimate and Score](#estimate-and-score).
 
 ![FF[4] move and non-move properties in the Message panel](preview/preview-property-log.png)
@@ -1159,6 +1181,8 @@ menus still open below the complete bar. The menu row is 36 px and the toolbar r
 
 ![Phone menu dropdown opened from the one-row scrolling menu bar](preview/preview-portrait-menu.png)
 
+![Vertical separator dragged to give the lower panels more room](preview/preview-portrait-splitter.png)
+
 ![Scrolling mode keeps both bars on one row](preview/preview-portrait-scrollbars.png)
 
 ![Portrait accordion with the Info panel open](preview/preview-portrait-accordion.png)
@@ -1485,7 +1509,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.33-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.34-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1493,7 +1517,7 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.33-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.34-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
@@ -1618,9 +1642,9 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.33-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.33-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.33-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.34-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.34-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.34-web.zip` — portable web build, written by `npm run dist:web`.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 

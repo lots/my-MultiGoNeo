@@ -235,6 +235,31 @@ if (portraitMobile.menuRows !== 1 || portraitMobile.toolbarRows !== 1 || !portra
   errors.push(`Narrow bars are not single-row scrolling: ${JSON.stringify(portraitMobile)}`)
 }
 await shot('preview-portrait-mobile.png')
+const portraitSplitterBefore = await evaluate(`(() => {
+  const splitter = document.getElementById('splitter-p');
+  const rect = splitter.getBoundingClientRect();
+  return {
+    visible: !splitter.hidden,
+    x: rect.left + rect.width / 2,
+    y: rect.top + rect.height / 2,
+    boardHeight: Math.round(document.getElementById('pane-board').getBoundingClientRect().height),
+    pct: __figdesk.settings().portraitBoardPct,
+  };
+})()`)
+if (portraitSplitterBefore.visible) {
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: portraitSplitterBefore.x, y: portraitSplitterBefore.y, button: 'left', clickCount: 1 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: portraitSplitterBefore.x, y: portraitSplitterBefore.y - 70, button: 'left', buttons: 1 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: portraitSplitterBefore.x, y: portraitSplitterBefore.y - 70, button: 'left', clickCount: 1 })
+  await sleep(350)
+}
+const portraitSplitterAfter = await evaluate(`({
+  boardHeight: Math.round(document.getElementById('pane-board').getBoundingClientRect().height),
+  pct: __figdesk.settings().portraitBoardPct,
+})`)
+if (!portraitSplitterBefore.visible || portraitSplitterAfter.boardHeight >= portraitSplitterBefore.boardHeight) {
+  errors.push(`Portrait splitter did not resize the board: ${JSON.stringify({ portraitSplitterBefore, portraitSplitterAfter })}`)
+}
+await shot('preview-portrait-splitter.png')
 await evaluate(`document.querySelector('[data-action="toggle-bar-overflow"]').click()`)
 await sleep(300)
 const scrolling = await evaluate(`(() => {
@@ -303,6 +328,29 @@ const restored = await evaluate(`(() => ({
   portrait: document.getElementById('workspace').classList.contains('is-portrait'),
   splitterHidden: document.getElementById('splitter-v').hidden,
 }))()`)
+const stoneToggle = await evaluate(`(async () => {
+  const tool = () => __figdesk.snapshot().selectedTool;
+  document.querySelector('[data-action="toggle-edit"]').click();
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  const before = tool();
+  document.getElementById('tool-toggle-stones').click();
+  const afterButton = tool();
+  document.getElementById('tool-toggle-stones').click();
+  const afterButtonAgain = tool();
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', ctrlKey: true, bubbles: true, cancelable: true }));
+  const afterCtrl1 = tool();
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: '1', ctrlKey: true, bubbles: true, cancelable: true }));
+  const afterCtrl1Again = tool();
+  return { before, afterButton, afterButtonAgain, afterCtrl1, afterCtrl1Again };
+})()`)
+if (!(stoneToggle.before === 'stone_1'
+  && stoneToggle.afterButton === 'stone_-1'
+  && stoneToggle.afterButtonAgain === 'stone_1'
+  && stoneToggle.afterCtrl1 === 'stone_-1'
+  && stoneToggle.afterCtrl1Again === 'stone_1')) {
+  errors.push(`Stone colour toggle: ${JSON.stringify(stoneToggle)}`)
+}
+await shot('preview-editbar-stones.png')
 
 // 6: position-path deeplink via ?sgf=...&path=...
 const sgf = '(;FF[4]GM[1]SZ[9];B[dd](;W[ee])(;W[cc]))'
@@ -343,10 +391,13 @@ console.log(JSON.stringify({
   portrait,
   accordion,
   portraitMobile,
+  portraitSplitterBefore,
+  portraitSplitterAfter,
   scrolling,
   forcedLayout,
   toolbarCustomize,
   restored,
+  stoneToggle,
   deeplink,
   embed,
   errors,
