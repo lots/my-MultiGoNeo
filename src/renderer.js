@@ -2259,6 +2259,31 @@
     }
   }
 
+  function segmentHitsRect(ax, ay, bx, by, x1, y1, x2, y2) {
+    const inside = (x, y) => x >= x1 && x <= x2 && y >= y1 && y <= y2;
+    if (inside(ax, ay) || inside(bx, by)) return true;
+    let t0 = 0;
+    let t1 = 1;
+    const dx = bx - ax;
+    const dy = by - ay;
+    for (const [p, q] of [
+      [-dx, ax - x1],
+      [dx, x2 - ax],
+      [-dy, ay - y1],
+      [dy, y2 - ay],
+    ]) {
+      if (Math.abs(p) < 0.000001) {
+        if (q < 0) return false;
+        continue;
+      }
+      const r = q / p;
+      if (p < 0) t0 = Math.max(t0, r);
+      else t1 = Math.min(t1, r);
+      if (t0 > t1) return false;
+    }
+    return true;
+  }
+
   function erasePoints(points) {
     const node = currentNode();
     if (!node || !points.length) return;
@@ -2267,7 +2292,15 @@
     const ae = [...expandValues(node.data.AE)];
     const marks = Object.fromEntries(MARK_PROPS.map((prop) => [prop, [...expandValues(node.data[prop])]]));
     const labels = [...(node.data.LB || [])];
+    const lines = Object.fromEntries(['AR', 'LN'].map((prop) => [prop, [...(node.data[prop] || [])]]));
+    const dimRanges = [...(currentBoard?.dimmedRanges || [])];
+    const dimColors = { ...(currentBoard?.dimmedColors || {}) };
+    const x1 = Math.min(...points.map((point) => point.x));
+    const y1 = Math.min(...points.map((point) => point.y));
+    const x2 = Math.max(...points.map((point) => point.x));
+    const y2 = Math.max(...points.map((point) => point.y));
     let changed = false;
+    let changedDim = false;
     let erased = 0;
     for (const { x, y } of points) {
       const point = sgfPoint(x, y);
@@ -2299,6 +2332,35 @@
       if (pointChanged) erased += 1;
       changed = changed || pointChanged;
     }
+    let changedLines = false;
+    for (const prop of ['AR', 'LN']) {
+      lines[prop] = lines[prop].filter((value) => {
+        const parsed = S.parseLineValue(value);
+        const [ax, ay] = S.sgf.parseVertex(parsed.points[0]);
+        const [bx, by] = S.sgf.parseVertex(parsed.points[1]);
+        if (!segmentHitsRect(ax, ay, bx, by, x1, y1, x2, y2)) return true;
+        changedLines = true;
+        erased += 1;
+        return false;
+      });
+    }
+    for (let i = dimRanges.length - 1; i >= 0; i -= 1) {
+      let vertices;
+      try {
+        vertices = S.sgf.parseCompressedVertices(dimRanges[i]);
+      } catch {
+        continue;
+      }
+      const xs = vertices.map(([x]) => x);
+      const ys = vertices.map(([, y]) => y);
+      if (Math.min(...xs) > x2 || Math.max(...xs) < x1
+        || Math.min(...ys) > y2 || Math.max(...ys) < y1) continue;
+      delete dimColors[dimRanges[i]];
+      dimRanges.splice(i, 1);
+      changedDim = true;
+      erased += 1;
+    }
+    changed = changed || changedLines || changedDim;
     if (!changed) return;
     mutateTree((draft) => {
       writeList(draft, nodeId, 'AB', ab);
@@ -2306,8 +2368,16 @@
       writeList(draft, nodeId, 'AE', ae);
       for (const prop of MARK_PROPS) writeList(draft, nodeId, prop, marks[prop]);
       writeList(draft, nodeId, 'LB', labels);
+      if (changedLines) {
+        for (const prop of ['AR', 'LN']) writeList(draft, nodeId, prop, lines[prop]);
+      }
+      if (changedDim) {
+        const sbkdd = Object.entries(dimColors).map(([range, color]) => `${color}:${range}`);
+        writeList(draft, nodeId, 'DD', dimRanges.length ? dimRanges : ['']);
+        writeList(draft, nodeId, 'SBKDD', sbkdd);
+      }
     }, { message: null });
-    log(`Erased ${erased} point${erased === 1 ? '' : 's'}.`);
+    log(`Erased ${erased} item${erased === 1 ? '' : 's'}.`);
   }
 
   function eraseAt(x, y) {
