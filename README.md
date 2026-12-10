@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.35</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.36</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,9 +21,10 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.35 build** turns the empty margin around the goban into previous/next navigation. The
-1.1.34 build adds the **Toggle Black/White** turn button before Pass, **B/W** labels on the stone
-buttons, a movable separator in vertical mode and the corrected **Ctrl+1** colour toggle. The
+The **1.1.36 build** extends Erase to markers, lines, arrows and dim areas, with drag-selection
+erasing. The 1.1.35 build turns the empty margin around the goban into previous/next navigation.
+The 1.1.34 build adds the **Toggle Black/White** turn button before Pass, **B/W** labels on the
+stone buttons, a movable separator in vertical mode and the corrected **Ctrl+1** colour toggle. The
 1.1.33 build keeps menu popups visible on phones and narrow windows, where the scrolling bars would
 otherwise clip them; tap-to-open is verified in mobile emulation. The 1.1.32 build makes the menu
 and tool bars switch automatically to one-row scrolling on phones and very narrow windows. The 1.1.31 build keeps each player's bowl
@@ -75,6 +76,18 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.36
+
+Released 2026-12-10. The Windows artifacts are `MultiGo-Neo-1.1.36-setup.exe` and
+`MultiGo-Neo-1.1.36-portable.exe`, plus `MultiGo-Neo-1.1.36-web.zip` for the browser build.
+
+- **Erase covers every drawing artifact** — the Edit-mode Erase tool now removes stones, point
+  markers, labels, lines, arrows and dim areas. If several artifacts share the point, they are
+  removed together.
+- **Drag erase** — press, drag and release to select a rectangle. All stones, markers and labels
+  inside are erased; lines/arrows crossing the rectangle and dim areas overlapping it are removed.
+  A translucent selection rectangle previews the area while dragging.
 
 ### Version 1.1.35
 
@@ -1522,7 +1535,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.35-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.36-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1530,7 +1543,7 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.35-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.36-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
@@ -1655,9 +1668,9 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.35-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.35-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.35-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.36-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.36-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.36-web.zip` — portable web build, written by `npm run dist:web`.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 

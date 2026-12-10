@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.35</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.36</span>
 
 **Last updated 2026-12-10**
 
@@ -158,8 +158,9 @@ section. Click the **Customize Toolbar** row in the Options menu to expand the s
 checkbox shows/hides one button:
 
 - **Main** — New, Open, Save, Undo, Redo, Edit mode.
-- **Edit** — black/white/erase stones (marked **B**/**W**), cross, triangle, square, circle, line, arrow, dim, label,
-  number, theme/black/white/red/yellow/blue/green colours and Player to Move.
+- **Edit** — black/white/erase tools (marked **B**/**W**), cross, triangle, square, circle, line, arrow, dim, label,
+  number, theme/black/white/red/yellow/blue/green colours and Player to Move. Erase removes stones,
+  markers, labels, lines, arrows and dim areas, or a dragged rectangle of these.
 - **Option** — Show coordinates, Show move numbers, Board Size.
 - **Traverse** — Root, Fast rewind, Parent, First child, Fast forward, End (navigation only).
 - **Play** — Auto play, Toggle Black/White, Pass, Delete move, Estimate, Score.
@@ -198,6 +199,7 @@ commands remain available.
 | Board click | Plays a move; in Edit mode applies the selected stone/mark tool |
 | Empty board margin | Left/above = previous node; right/below = next node |
 | Board right-click | Removes the current move (`Preferences → Edit → Right-click board removes the current move`) or erases a mark in Edit mode |
+| Erase drag | Press, drag across a rectangle and release to erase stones/markers inside and lines/arrows/dim areas crossing it |
 | Coordinate margin click | Toggles normal/double coordinate labels |
 | Drag splitter | Resizes board, sidebar, tree or Message panels; in vertical mode the line above the lower panels trades height with the goban |
 
