@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.34</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.35</span>
 
-**Updated:** 2026-12-03 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.34](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.34)
+**Updated:** 2026-12-10 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.35](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.35)
 
 This document tabulates every direct feature request captured during the project's working
 sessions, what was delivered, and when it first shipped. A second section lists the notable
@@ -10,9 +10,8 @@ full manual live in [README.md](README.md).
 **Status key:** ✅ released · 🧪 verified in source and covered by a check · 📦 packaged in the
 installer, portable build and web zip.
 
-> **Latest (1.1.34): play-mode turn toggle, B/W labels and a movable vertical splitter.** The main
-> toolbar gains Toggle Black/White before Pass, Ctrl+1 still alternates stone colours, and vertical
-> mode gets a draggable goban/panel divider. The 1.1.33 menu fix and earlier features remain.
+> **Latest (1.1.35): empty board margins navigate.** Clicking left/above the goban goes to the
+> parent node; right/below goes to the first child. The 1.1.34 turn toggle and earlier features remain.
 
 ---
 
@@ -50,7 +49,7 @@ installer, portable build and web zip.
 | 28 | Put **Rotate / Flip / Reset** on the View toolbar and expose them in Customize Toolbar. | View toolbar has Zoom Out/In, Rotate CW, Flip H, Flip V, Reset Board and Full Screen; the View Toolbar checklist lists all seven and persists visibility. | ✅🧪📦 | 1.1.28 |
 | 24 | Where a function duplicates an **Advanced** command elsewhere, keep Advanced and remove the duplicate. | Removed Edit → Cut All After/Shift Variation/Clear Node Markup/Copy SGF/Paste SGF and Tools → Copy SGF/Load SGF. Advanced retains Delete All After Current, Move Branch Up/Down, Clear Node Markup and Copy/Paste SGF. | ✅🧪📦 | 1.1.24 |
 | 26 | Add a **Hor./Ver.** switch under View to toggle horizontal or vertical display layout. | View → Hor./Ver. forces vertical (board top/Sidebar below) or horizontal (board left/Sidebar right), persists the choice, and marking Responsive Layout returns to automatic orientation. | ✅🧪📦 | 1.1.29 |
-| 27 | Put the app icon and a prominent version number in each documentation title. | README, Features, Tutorial and Reference headings start with the 32px app icon and end with “Version 1.1.34”; PDFs embed the icon. | ✅🧪📦 | 1.1.29 |
+| 27 | Put the app icon and a prominent version number in each documentation title. | README, Features, Tutorial and Reference headings start with the 32px app icon and end with “Version 1.1.35”; PDFs embed the icon. | ✅🧪📦 | 1.1.29 |
 | 29 | Put **View → Hor./Ver.** on the View toolbar and in **Options → Customize Toolbar → View Toolbar**. | The new toolbar button follows Full Screen and uses the Toggle_layout-derived SVG; its pressed state follows vertical/horizontal layout and it can be hidden/restored in the View Toolbar checklist. | ✅🧪📦 | 1.1.30 |
 | 30 | Keep the **BLACK/WHITE** seat labels and each player's bowl fixed when the goban is flipped or rotated; place the bowl at each player's lower-right hand. | `positionBowls()` is now seat-only: flips and rotation redraw the board but never mirror or relocate the labels or bowls; the bottom bowl stays lower-right and the top bowl beside the top edge. | ✅🧪📦 | 1.1.31 |
 | 31 | On phones and very narrow browser windows, switch the menu bar and toolbar automatically to one-line scrolling mode to maximize the goban. | At ≤820 px both bars force Scrolling mode, each exactly one row high with horizontal scrolling; the manual toggle is disabled there. Wider windows keep the remembered wrap/scroll choice. | ✅🧪📦 | 1.1.32 |
@@ -58,6 +57,7 @@ installer, portable build and web zip.
 | 33 | Add MultiGo's **Toggle Black/White** toolbar button before **Pass**, with a diagonal white/black stone icon, available in Play mode. | The new main-toolbar button writes `PL` to switch who plays next. It is enabled in Play mode and disabled in Edit mode; its icon is a diagonal white/black pair. | ✅🧪📦 | 1.1.34 |
 | 34 | Put **B** and **W** on the Add black stone and Add white stone buttons. | The black icon shows a white **B**, the white icon a dark **W**, so the tools stay distinct at 24 px. | ✅🧪📦 | 1.1.34 |
 | 35 | Make the separator between goban and lower panels draggable in vertical mode. | A portrait-only splitter adjusts the goban height by pointer drag or arrow keys, remembers the percentage, and Reset Panel Layout restores 72%. | ✅🧪📦 | 1.1.34 |
+| 36 | Use the empty space around the goban for previous/next navigation. | Clicking left or above the board goes to the parent node; right or below goes to the first child. Bowls, labels and the board keep their normal actions; scoring/picture selection ignore it. | ✅🧪📦 | 1.1.35 |
 
 ### 1.1 Request notes
 
@@ -229,5 +229,5 @@ version-independent registry keys). It is not a side-by-side installer:
 
 ---
 
-*Feature register for MultiGo Neo 1.1.34. For usage, shortcuts and SGF details see
+*Feature register for MultiGo Neo 1.1.35. For usage, shortcuts and SGF details see
 [README.md](README.md). For command lookup see [Reference.md](Reference.md).*

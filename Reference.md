@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.34</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.35</span>
 
-**Last updated 2026-12-03**
+**Last updated 2026-12-10**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -196,6 +196,7 @@ commands remain available.
 | Board size | 9×9, 13×13, 19×19, Custom… |
 | Coords / Nums | Toggles coordinate labels and move numbers |
 | Board click | Plays a move; in Edit mode applies the selected stone/mark tool |
+| Empty board margin | Left/above = previous node; right/below = next node |
 | Board right-click | Removes the current move (`Preferences → Edit → Right-click board removes the current move`) or erases a mark in Edit mode |
 | Coordinate margin click | Toggles normal/double coordinate labels |
 | Drag splitter | Resizes board, sidebar, tree or Message panels; in vertical mode the line above the lower panels trades height with the goban |
