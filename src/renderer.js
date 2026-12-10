@@ -977,6 +977,7 @@
   let lineColor = null;
   let dimColor = null;
   let pending = null;
+  let eraseDrag = null;
   let activeTab = 'info';
   let commentNodeId = null;
   let variationClipboard = '';
@@ -2258,6 +2259,57 @@
     }
   }
 
+  function erasePoints(points) {
+    const node = currentNode();
+    if (!node || !points.length) return;
+    const ab = [...expandValues(node.data.AB)];
+    const aw = [...expandValues(node.data.AW)];
+    const ae = [...expandValues(node.data.AE)];
+    const marks = Object.fromEntries(MARK_PROPS.map((prop) => [prop, [...expandValues(node.data[prop])]]));
+    const labels = [...(node.data.LB || [])];
+    let changed = false;
+    let erased = 0;
+    for (const { x, y } of points) {
+      const point = sgfPoint(x, y);
+      let pointChanged = false;
+      const inAB = ab.includes(point);
+      const inAW = aw.includes(point);
+      if (inAB || inAW) {
+        const list = inAB ? ab : aw;
+        list.splice(list.indexOf(point), 1);
+        pointChanged = true;
+      } else if (currentBoard?.get([x, y]) !== 0 && !ae.includes(point)) {
+        // Removing an inherited stone needs an AE override on this node.
+        ae.push(point);
+        pointChanged = true;
+      }
+      for (const prop of MARK_PROPS) {
+        const values = marks[prop];
+        const index = values.indexOf(point);
+        if (index >= 0) {
+          values.splice(index, 1);
+          pointChanged = true;
+        }
+      }
+      const labelIndex = labels.findIndex((value) => value.startsWith(`${point}:`));
+      if (labelIndex >= 0) {
+        labels.splice(labelIndex, 1);
+        pointChanged = true;
+      }
+      if (pointChanged) erased += 1;
+      changed = changed || pointChanged;
+    }
+    if (!changed) return;
+    mutateTree((draft) => {
+      writeList(draft, nodeId, 'AB', ab);
+      writeList(draft, nodeId, 'AW', aw);
+      writeList(draft, nodeId, 'AE', ae);
+      for (const prop of MARK_PROPS) writeList(draft, nodeId, prop, marks[prop]);
+      writeList(draft, nodeId, 'LB', labels);
+    }, { message: null });
+    log(`Erased ${erased} point${erased === 1 ? '' : 's'}.`);
+  }
+
   function eraseAt(x, y) {
     const point = sgfPoint(x, y);
     const node = currentNode();
@@ -2322,7 +2374,7 @@
     switch (selectedTool) {
       case 'stone_1': setSetupStone(x, y, 1); break;
       case 'stone_-1': setSetupStone(x, y, -1); break;
-      case 'erase': setSetupStone(x, y, 0); break;
+      case 'erase': erasePoints([{ x, y }]); break;
       case 'line':
       case 'arrow':
       case 'dim':
@@ -2561,6 +2613,16 @@
     const point = inverseBoardPoint(gx, gy);
     if (point.x < 0 || point.y < 0 || point.x >= boardView.sourceCols || point.y >= boardView.sourceRows) return null;
     return { x: point.x, y: point.y };
+  }
+
+  function nearestPointFromEvent(event) {
+    if (!boardView.cssWidth || !boardView.cssHeight) return null;
+    const rect = boardCanvas.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    const gx = clamp(Math.round((px - boardView.originX) / boardView.spacing), 0, boardView.cols - 1);
+    const gy = clamp(Math.round((py - boardView.originY) / boardView.spacing), 0, boardView.rows - 1);
+    return inverseBoardPoint(gx, gy);
   }
 
   // The label ring is the margin between the outermost grid lines (plus half a
@@ -3295,6 +3357,25 @@
     const context = boardSelectionContext;
     if (!context || !boardView.cssWidth) return;
     context.clearRect(0, 0, boardView.cssWidth, boardView.cssHeight);
+    if (eraseDrag) {
+      const rect = pictureSelectionRect({
+        x1: eraseDrag.start.x,
+        y1: eraseDrag.start.y,
+        x2: eraseDrag.current.x,
+        y2: eraseDrag.current.y,
+      });
+      if (rect) {
+        context.save();
+        context.fillStyle = 'rgba(47, 111, 237, 0.22)';
+        context.strokeStyle = 'rgba(47, 111, 237, 0.95)';
+        context.lineWidth = 1.5;
+        context.setLineDash([5, 4]);
+        context.fillRect(rect.left, rect.top, Math.max(1, rect.right - rect.left), Math.max(1, rect.bottom - rect.top));
+        context.strokeRect(rect.left, rect.top, Math.max(1, rect.right - rect.left), Math.max(1, rect.bottom - rect.top));
+        context.restore();
+      }
+      return;
+    }
     if (!pictureDialog.open) return;
     if (pictureAuto?.checked) {
       const best = bestPictureSelection();
@@ -6848,6 +6929,20 @@
       beginPictureSelection(event);
       return;
     }
+    if (mode === 'edit' && selectedTool === 'erase' && !readOnly) {
+      const point = nearestPointFromEvent(event);
+      if (!point) return;
+      event.preventDefault();
+      eraseDrag = {
+        pointerId: event.pointerId,
+        start: { ...point },
+        current: { ...point },
+        moved: false,
+      };
+      boardCanvas.setPointerCapture(event.pointerId);
+      drawBoardSelection();
+      return;
+    }
     const point = pointFromEvent(event);
     if (!point) {
       if (settings.coords && isCoordinateRingClick(event)) toggleCoordinateFontSize();
@@ -6858,6 +6953,38 @@
     else if (mode === 'edit') editAt(point.x, point.y);
     else playAt(point.x, point.y);
   });
+  function updateEraseDrag(event) {
+    if (!eraseDrag || event.pointerId !== eraseDrag.pointerId) return;
+    const point = nearestPointFromEvent(event);
+    if (!point) return;
+    if (point.x !== eraseDrag.start.x || point.y !== eraseDrag.start.y) eraseDrag.moved = true;
+    if (point.x === eraseDrag.current.x && point.y === eraseDrag.current.y) return;
+    eraseDrag.current = point;
+    drawBoardSelection();
+  }
+
+  function finishEraseDrag(event, canceled = false) {
+    if (!eraseDrag || (event && event.pointerId !== eraseDrag.pointerId)) return;
+    const drag = eraseDrag;
+    eraseDrag = null;
+    if (boardCanvas.hasPointerCapture(drag.pointerId)) boardCanvas.releasePointerCapture(drag.pointerId);
+    drawBoardSelection();
+    if (canceled) return;
+    const x1 = Math.min(drag.start.x, drag.current.x);
+    const y1 = Math.min(drag.start.y, drag.current.y);
+    const x2 = Math.max(drag.start.x, drag.current.x);
+    const y2 = Math.max(drag.start.y, drag.current.y);
+    const points = [];
+    for (let y = y1; y <= y2; y += 1) {
+      for (let x = x1; x <= x2; x += 1) points.push({ x, y });
+    }
+    erasePoints(points);
+  }
+
+  boardCanvas.addEventListener('pointermove', updateEraseDrag);
+  boardCanvas.addEventListener('pointerup', (event) => finishEraseDrag(event));
+  boardCanvas.addEventListener('pointercancel', (event) => finishEraseDrag(event, true));
+  boardCanvas.addEventListener('lostpointercapture', (event) => finishEraseDrag(event, true));
   boardCanvas.addEventListener('pointerup', finishPictureSelection);
   window.addEventListener('pointerup', finishPictureSelection);
 
