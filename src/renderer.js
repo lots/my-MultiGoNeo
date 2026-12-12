@@ -2301,7 +2301,7 @@
     const aw = [...expandValues(node.data.AW)];
     const ae = [...expandValues(node.data.AE)];
     const marks = Object.fromEntries(MARK_PROPS.map((prop) => [prop, [...expandValues(node.data[prop])]]));
-    const labels = [...(node.data.LB || [])];
+    const labels = [...(node.data.LB || [])].filter((value) => String(value).trim() !== '');
     const lines = Object.fromEntries(['AR', 'LN'].map((prop) => [prop, [...(node.data[prop] || [])]]));
     const dimRanges = [...(currentBoard?.dimmedRanges || [])];
     const dimColors = { ...(currentBoard?.dimmedColors || {}) };
@@ -2334,7 +2334,10 @@
           pointChanged = true;
         }
       }
-      const labelIndex = labels.findIndex((value) => value.startsWith(`${point}:`));
+      // Drago exports point-only LB values (e.g. LB[][aa][ab]...) as well as
+      // the normal "point:text" form. Match the point before the colon so both
+      // shapes are erased instead of being left behind.
+      const labelIndex = labels.findIndex((value) => String(value).split(':', 1)[0] === point);
       if (labelIndex >= 0) {
         labels.splice(labelIndex, 1);
         pointChanged = true;
@@ -2401,7 +2404,7 @@
         return;
       }
     }
-    if ((node.data.LB || []).some((value) => value.startsWith(`${point}:`))) {
+    if ((node.data.LB || []).some((value) => String(value).split(':', 1)[0] === point)) {
       const changed = mutateTree((draft) => removePointFromProperty(draft, nodeId, 'LB', point), { message: null });
       if (changed) logNodeProperty('LB');
       return;
