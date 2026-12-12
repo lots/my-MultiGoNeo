@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.36</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.37</span>
 
-**Last updated 2026-12-10**
+**Last updated 2026-12-12**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -39,6 +39,7 @@ session; preferences, recents and layout are shared.
 | Save SGF | `Ctrl+S` | Saves over the current file (download in the browser) |
 | Save SGF As… | `Ctrl+Shift+S` | Saves a copy under a new name |
 | Save Board as Picture | `Ctrl+Q` | Exports PNG/JPEG, whole board or a dragged region |
+| Export… | — | Exports the game record as standalone HTML or opens the PDF print dialog |
 | Quit | `Ctrl+Shift+Q` | Exits, after the unsaved-changes prompt |
 
 ### 2.2 Edit
@@ -253,6 +254,7 @@ sheet.
 | **Game Tree** | Move nodes, branches, collapse toggles, click to navigate |
 | **Messages** | SGF/property log, status and warnings |
 | **Save Board as Picture** | Filename, PNG/JPEG, size, spacing, coordinates, grayscale, dead stones, drag selection |
+| **Export Game** | HTML download or PDF print, with game info/comments/move-list options |
 | **Manage Engines** | Engine rows with name/path/arguments; Reload File |
 | **Keyboard Shortcuts** | `F1` reference sheet |
 | **About** | Version and build information |
