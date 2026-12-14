@@ -5220,7 +5220,7 @@
     return escapeHtml(String(value));
   }
 
-  function buildBoardSvg(board) {
+  function buildBoardSvg(board, moveNumbers = []) {
     const cols = board.width;
     const rows = board.height;
     const margin = 26;
@@ -5283,6 +5283,12 @@
         parts.push(`<path d="M${p2.x},${p2.y} L${p2.x + Math.cos(a1) * r},${p2.y + Math.sin(a1) * r} L${p2.x + Math.cos(a2) * r},${p2.y + Math.sin(a2) * r} Z" fill="${color}"/>`);
       }
     }
+    for (const move of moveNumbers) {
+      const sign = board.signMap[move.y]?.[move.x] ?? 0;
+      if (!sign) continue;
+      const p = pos(move.x, move.y);
+      parts.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="${(cell * 0.4).toFixed(1)}" font-weight="700" fill="${sign > 0 ? '#fff' : '#111'}">${svgEscape(move.label)}</text>`);
+    }
     for (let y = 0; y < rows; y += 1) {
       for (let x = 0; x < cols; x += 1) {
         const marker = board.markers?.[y]?.[x];
@@ -5325,28 +5331,52 @@
     const records = [];
     const figures = [];
     const seenFigures = new Set();
-    const addFigure = (node, moveNo, kind) => {
+    const addFigure = (node, moveNo, kind, path) => {
       if (!node || seenFigures.has(node.id) || figures.length >= 200) return;
       seenFigures.add(node.id);
-      figures.push({ node, moveNo, kind, name: exportNodeLabel(node) });
+      figures.push({ node, moveNo, kind, name: exportNodeLabel(node), path: path.map((move) => ({ ...move })) });
     };
-    const walk = (node, depth, moveNo) => {
+    const walk = (node, depth, parentMoveNo, parentPath) => {
       const move = exportMoveText(node);
       const comment = exportComments.checked && node.data.C ? String(node.data.C[0] || '') : '';
       const name = exportNodeLabel(node);
+      let moveNo = parentMoveNo;
+      const path = [...parentPath];
+      const rawMove = node.data.B || node.data.W;
+      if (rawMove && rawMove[0] !== '') {
+        const [x, y] = S.sgf.parseVertex(rawMove[0]);
+        moveNo += 1;
+        path.push({ x, y, moveNo });
+      } else if (rawMove) {
+        moveNo += 1;
+      }
       if (move || comment || name) records.push({ node, depth, moveNo, move, comment, name });
       const children = node.children || [];
-      if (children.length > 1 && exportBranches.checked) addFigure(node, moveNo, 'branch');
-      if (interval > 0 && moveNo > 0 && moveNo % interval === 0) addFigure(node, moveNo, 'interval');
-      if (!children.length) addFigure(node, moveNo, 'final');
+      if (children.length > 1 && exportBranches.checked) addFigure(node, moveNo, 'branch', path);
+      if (interval > 0 && moveNo > 0 && moveNo % interval === 0) addFigure(node, moveNo, 'interval', path);
+      if (!children.length) addFigure(node, moveNo, 'final', path);
       const branchChildren = includeVariations ? children : children.slice(0, 1);
       branchChildren.forEach((child, index) => {
         const isVariation = children.length > 1 && index > 0;
-        walk(child, depth + (isVariation ? 1 : 0), moveNo + (child.data.B || child.data.W ? 1 : 0));
+        walk(child, depth + (isVariation ? 1 : 0), moveNo, path);
       });
     };
-    walk(tree.root, 0, 0);
-    if (!figures.length) addFigure(tree.root, 0, 'final');
+    walk(tree.root, 0, 0, []);
+    if (!figures.length) addFigure(tree.root, 0, 'final', []);
+    const figureByNode = new Map(figures.map((figure) => [figure.node.id, figure]));
+    for (const figure of figures) {
+      let previous = null;
+      let parentId = figure.node.parentId;
+      while (parentId != null) {
+        const candidate = figureByNode.get(parentId);
+        if (candidate && candidate !== figure) { previous = candidate; break; }
+        parentId = tree.get(parentId)?.parentId;
+      }
+      figure.previousMoveNo = previous?.moveNo ?? 0;
+      figure.moveNumbers = figure.path
+        .filter((move) => move.moveNo > figure.previousMoveNo)
+        .map((move) => ({ x: move.x, y: move.y, label: String(move.moveNo) }));
+    }
     return { records, figures, interval, includeVariations };
   }
 
@@ -5373,7 +5403,7 @@
       const name = exportNodeNames.checked && figure.name ? ` — ${figure.name}` : '';
       const kind = figure.kind === 'branch' ? ' · branch point' : '';
       const file = `diagrams/diagram-${String(index + 1).padStart(2, '0')}.svg`;
-      files.push({ path: `markdown/${file}`, text: `<?xml version="1.0" encoding="UTF-8"?>\n${buildBoardSvg(board)}` });
+      files.push({ path: `markdown/${file}`, text: `<?xml version="1.0" encoding="UTF-8"?>\n${buildBoardSvg(board, figure.moveNumbers)}` });
       return { file, caption: `Diagram ${index + 1} · move ${figure.moveNo}${kind}${name}` };
     }).filter(Boolean);
     const lines = [`# ${title}`, ''];
@@ -5470,7 +5500,7 @@
       try { board = S.getBoard(tree, figure.node.id); } catch { return ''; }
       const name = exportNodeNames.checked && figure.name ? ` — ${figure.name}` : '';
       const kind = figure.kind === 'branch' ? ' · branch point' : '';
-      return `<figure class="diagram"><div class="diagram-title">Diagram ${index + 1} · move ${figure.moveNo}${kind}${name}</div>${buildBoardSvg(board)}</figure>`;
+      return `<figure class="diagram"><div class="diagram-title">Diagram ${index + 1} · move ${figure.moveNo}${kind}${name}</div>${buildBoardSvg(board, figure.moveNumbers)}</figure>`;
     }).join('');
     const moves = exportMoves.checked
       ? data.records.map((record) => {
