@@ -1459,13 +1459,19 @@
             <option value="pdf">PDF (print)</option>
           </select>
         </label>
+        <label class="dialog-field">Diagram every N moves
+          <input id="export-interval" type="number" min="0" max="999" step="1" value="50">
+        </label>
       </div>
       <div class="picture-checks">
+        <label class="check"><input id="export-variations" type="checkbox"> Include variations</label>
+        <label class="check"><input id="export-branches" type="checkbox" checked> Diagram at branching nodes</label>
+        <label class="check"><input id="export-node-names" type="checkbox" checked> Include node names</label>
         <label class="check"><input id="export-comments" type="checkbox" checked> Include comments</label>
         <label class="check"><input id="export-moves" type="checkbox" checked> Include move list</label>
         <label class="check"><input id="export-info" type="checkbox" checked> Include game information</label>
       </div>
-      <p class="dialog-help">Exports the current position and the main line up to the current node. HTML downloads a standalone file; PDF opens the browser print dialog where you can choose “Save as PDF”.</p>
+      <p class="dialog-help">Exports from the root through the game tree. Set diagrams to 0 to draw only the final positions and branching points. HTML downloads a standalone file; PDF opens the browser print dialog where you can choose “Save as PDF”.</p>
       <p class="picture-status" id="export-status" aria-live="polite"></p>
       <p class="dialog-error" id="export-error" role="alert" hidden></p>
     </div>

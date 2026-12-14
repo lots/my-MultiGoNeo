@@ -327,6 +327,10 @@
   const picturePreviewCloseIcon = $('#picture-preview-close-icon');
   const exportDialog = $('#export-dialog');
   const exportFormat = $('#export-format');
+  const exportInterval = $('#export-interval');
+  const exportVariations = $('#export-variations');
+  const exportBranches = $('#export-branches');
+  const exportNodeNames = $('#export-node-names');
   const exportComments = $('#export-comments');
   const exportMoves = $('#export-moves');
   const exportInfo = $('#export-info');
@@ -5198,17 +5202,6 @@
     return name || 'multigo-export';
   }
 
-  function exportRoute() {
-    const route = [];
-    let node = currentNode();
-    while (node) {
-      route.unshift(node);
-      if (node.parentId == null) break;
-      node = tree.get(node.parentId);
-    }
-    return route;
-  }
-
   function exportMoveText(node) {
     const move = node.data.B || node.data.W;
     if (!move) return null;
@@ -5219,8 +5212,146 @@
     return `${color} ${coordLabel(x, y)}`;
   }
 
+  function exportNodeLabel(node) {
+    return node?.data?.N?.[0] ? String(node.data.N[0]) : '';
+  }
+
+  function svgEscape(value) {
+    return escapeHtml(String(value));
+  }
+
+  function buildBoardSvg(board) {
+    const cols = board.width;
+    const rows = board.height;
+    const margin = 26;
+    const cell = 24;
+    const width = margin * 2 + (cols - 1) * cell;
+    const height = margin * 2 + (rows - 1) * cell;
+    const pos = (x, y) => ({ x: margin + x * cell, y: margin + y * cell });
+    const markerColor = (x, y) => (board.signMap[y]?.[x] > 0 ? '#fff' : '#111');
+    const starPoints = {
+      9: [[2, 2], [6, 2], [4, 4], [2, 6], [6, 6]],
+      13: [[3, 3], [9, 3], [6, 6], [3, 9], [9, 9]],
+      19: [[3, 3], [9, 3], [15, 3], [3, 9], [9, 9], [15, 9], [3, 15], [9, 15], [15, 15]],
+    };
+    const parts = [];
+    parts.push(`<rect width="${width}" height="${height}" fill="#e5bd7b"/>`);
+    for (let i = 0; i < cols; i += 1) {
+      const p = pos(i, 0);
+      parts.push(`<line x1="${p.x}" y1="${margin}" x2="${p.x}" y2="${height - margin}" stroke="#33240f" stroke-width="1"/>`);
+    }
+    for (let i = 0; i < rows; i += 1) {
+      const p = pos(0, i);
+      parts.push(`<line x1="${margin}" y1="${p.y}" x2="${width - margin}" y2="${p.y}" stroke="#33240f" stroke-width="1"/>`);
+    }
+    for (const [x, y] of starPoints[cols] || []) {
+      const p = pos(x, y);
+      parts.push(`<circle cx="${p.x}" cy="${p.y}" r="2.2" fill="#33240f"/>`);
+    }
+    for (let y = 0; y < rows; y += 1) {
+      for (let x = 0; x < cols; x += 1) {
+        const sign = board.signMap[y]?.[x] ?? 0;
+        if (!sign) continue;
+        const p = pos(x, y);
+        parts.push(`<circle cx="${p.x}" cy="${p.y}" r="${(cell * 0.47).toFixed(1)}" fill="${sign > 0 ? '#141414' : '#f7f5ee'}" stroke="${sign > 0 ? '#ffffff' : '#6f6a60'}" stroke-width="1.2"/>`);
+      }
+    }
+    for (const range of board.dimmedRanges || []) {
+      let vertices = [];
+      try { vertices = S.sgf.parseCompressedVertices(range); } catch { continue; }
+      if (!vertices.length) continue;
+      const xs = vertices.map(([x]) => x);
+      const ys = vertices.map(([, y]) => y);
+      const x1 = Math.min(...xs);
+      const x2 = Math.max(...xs);
+      const y1 = Math.min(...ys);
+      const y2 = Math.max(...ys);
+      const p1 = pos(x1, y1);
+      const p2 = pos(x2, y2);
+      parts.push(`<rect x="${p1.x - cell * 0.5}" y="${p1.y - cell * 0.5}" width="${(x2 - x1 + 1) * cell}" height="${(y2 - y1 + 1) * cell}" fill="rgba(47,111,237,.18)"/>`);
+    }
+    for (const line of board.lines || []) {
+      const p1 = pos(line.v1[0], line.v1[1]);
+      const p2 = pos(line.v2[0], line.v2[1]);
+      const color = line.color || '#111';
+      parts.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/>`);
+      if (line.type === 'arrow') {
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        const a1 = angle + Math.PI * 0.82;
+        const a2 = angle - Math.PI * 0.82;
+        const r = 7;
+        parts.push(`<path d="M${p2.x},${p2.y} L${p2.x + Math.cos(a1) * r},${p2.y + Math.sin(a1) * r} L${p2.x + Math.cos(a2) * r},${p2.y + Math.sin(a2) * r} Z" fill="${color}"/>`);
+      }
+    }
+    for (let y = 0; y < rows; y += 1) {
+      for (let x = 0; x < cols; x += 1) {
+        const marker = board.markers?.[y]?.[x];
+        if (!marker || marker.type === 'point') continue;
+        const p = pos(x, y);
+        const color = markerColor(x, y);
+        const radius = cell * 0.26;
+        if (marker.type === 'circle') {
+          parts.push(`<circle cx="${p.x}" cy="${p.y}" r="${radius}" fill="none" stroke="${color}" stroke-width="1.6"/>`);
+        } else if (marker.type === 'square') {
+          parts.push(`<rect x="${p.x - radius}" y="${p.y - radius}" width="${radius * 2}" height="${radius * 2}" fill="none" stroke="${color}" stroke-width="1.6"/>`);
+        } else if (marker.type === 'triangle') {
+          parts.push(`<path d="M${p.x},${p.y - radius * 1.12} L${p.x + radius},${p.y + radius * 0.78} L${p.x - radius},${p.y + radius * 0.78} Z" fill="none" stroke="${color}" stroke-width="1.6"/>`);
+        } else if (marker.type === 'cross') {
+          const arm = radius * 0.92;
+          parts.push(`<path d="M${p.x - arm},${p.y - arm} L${p.x + arm},${p.y + arm} M${p.x + arm},${p.y - arm} L${p.x - arm},${p.y + arm}" stroke="${color}" stroke-width="1.6"/>`);
+        } else if (marker.type === 'label') {
+          parts.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="${cell * 0.42}" font-weight="700" fill="${color}">${svgEscape(marker.label ?? '')}</text>`);
+        }
+      }
+    }
+    for (let x = 0; x < cols; x += 1) {
+      const p = pos(x, 0);
+      const label = coordLabel(x, 0, cols, rows).replace(/\d+$/, '');
+      parts.push(`<text x="${p.x}" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#33240f">${svgEscape(label)}</text>`);
+      parts.push(`<text x="${p.x}" y="${height - 6}" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#33240f">${svgEscape(label)}</text>`);
+    }
+    for (let y = 0; y < rows; y += 1) {
+      const p = pos(0, y);
+      const label = coordLabel(0, y, cols, rows).replace(/^[A-Z]+/, '');
+      parts.push(`<text x="9" y="${p.y + 4}" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#33240f">${svgEscape(label)}</text>`);
+      parts.push(`<text x="${width - 8}" y="${p.y + 4}" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#33240f">${svgEscape(label)}</text>`);
+    }
+    return `<svg class="board-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Go board ${cols} by ${rows}">${parts.join('')}</svg>`;
+  }
+
+  function collectExportData() {
+    const includeVariations = exportVariations.checked;
+    const interval = clamp(Number(exportInterval.value) || 0, 0, 999);
+    const records = [];
+    const figures = [];
+    const seenFigures = new Set();
+    const addFigure = (node, moveNo, kind) => {
+      if (!node || seenFigures.has(node.id) || figures.length >= 200) return;
+      seenFigures.add(node.id);
+      figures.push({ node, moveNo, kind, name: exportNodeLabel(node) });
+    };
+    const walk = (node, depth, moveNo) => {
+      const move = exportMoveText(node);
+      const comment = exportComments.checked && node.data.C ? String(node.data.C[0] || '') : '';
+      const name = exportNodeLabel(node);
+      if (move || comment || name) records.push({ node, depth, moveNo, move, comment, name });
+      const children = node.children || [];
+      if (children.length > 1 && exportBranches.checked) addFigure(node, moveNo, 'branch');
+      if (interval > 0 && moveNo > 0 && moveNo % interval === 0) addFigure(node, moveNo, 'interval');
+      if (!children.length) addFigure(node, moveNo, 'final');
+      const branchChildren = includeVariations ? children : children.slice(0, 1);
+      branchChildren.forEach((child, index) => {
+        const isVariation = children.length > 1 && index > 0;
+        walk(child, depth + (isVariation ? 1 : 0), moveNo + (child.data.B || child.data.W ? 1 : 0));
+      });
+    };
+    walk(tree.root, 0, 0);
+    if (!figures.length) addFigure(tree.root, 0, 'final');
+    return { records, figures, interval, includeVariations };
+  }
+
   function buildExportHtml() {
-    const route = exportRoute();
+    const data = collectExportData();
     const root = tree.root;
     const title = [rootProperty('PB'), rootProperty('PW')].filter(Boolean).join(' vs ') || 'MultiGo Neo game';
     const info = exportInfo.checked
@@ -5232,44 +5363,51 @@
         ['Handicap', rootProperty('HA')],
       ].filter(([, value]) => value)
       : [];
-    const image = boardCanvas.toDataURL('image/png');
-    const moves = exportMoves.checked
-      ? route.slice(1).map((node, index) => {
-        const move = exportMoveText(node);
-        const comment = exportComments.checked && node.data.C ? String(node.data.C[0] || '') : '';
-        if (!move && !comment) return '';
-        return `<li><span class="move">${escapeHtml(move || `${index + 1}.`)}</span>${comment ? `<div class="comment">${escapeHtml(comment).replaceAll('\n', '<br>')}</div>` : ''}</li>`;
-      }).filter(Boolean).join('')
-      : '';
-    const currentComment = exportComments.checked && currentNode()?.data.C
-      ? `<p class="comment">${escapeHtml(String(currentNode().data.C[0] || '')).replaceAll('\n', '<br>')}</p>`
-      : '';
     const infoHtml = info.length
       ? `<table class="info">${info.map(([label, value]) => `<tr><th>${escapeHtml(label)}</th><td>${escapeHtml(String(value))}</td></tr>`).join('')}</table>`
       : '';
-    const movesHtml = moves ? `<h2>Moves</h2><ol class="moves">${moves}</ol>` : '';
+    const diagrams = data.figures.map((figure, index) => {
+      let board;
+      try { board = S.getBoard(tree, figure.node.id); } catch { return ''; }
+      const name = exportNodeNames.checked && figure.name ? ` — ${figure.name}` : '';
+      const kind = figure.kind === 'branch' ? ' · branch point' : '';
+      return `<figure class="diagram"><div class="diagram-title">Diagram ${index + 1} · move ${figure.moveNo}${kind}${name}</div>${buildBoardSvg(board)}</figure>`;
+    }).join('');
+    const moves = exportMoves.checked
+      ? data.records.map((record) => {
+        const label = record.move || (record.moveNo ? `Move ${record.moveNo}` : 'Start');
+        const name = exportNodeNames.checked && record.name ? `<span class="node-name">${escapeHtml(record.name)}</span>` : '';
+        const comment = record.comment ? `<div class="comment">${escapeHtml(record.comment).replaceAll('\n', '<br>')}</div>` : '';
+        return `<li style="margin-left:${record.depth * 1.4}rem"><span class="move">${escapeHtml(label)}</span>${name}${comment}</li>`;
+      }).join('')
+      : '';
+    const movesHtml = moves ? `<h2>Moves</h2><ul class="moves">${moves}</ul>` : '';
+    const diagramsHtml = diagrams ? `<h2>Diagrams</h2><div class="diagrams">${diagrams}</div>` : '';
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
 <style>
   :root { color-scheme: light; }
-  body { max-width: 900px; margin: 32px auto; padding: 0 24px; color: #222; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { max-width: 980px; margin: 32px auto; padding: 0 24px; color: #222; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   h1 { margin: 0 0 18px; font-size: 28px; }
-  h2 { margin: 26px 0 8px; font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
-  .board { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 24px; }
+  h2 { margin: 26px 0 12px; font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
   .info { border-collapse: collapse; margin: 0 0 20px; min-width: 320px; }
   .info th { text-align: left; padding: 4px 18px 4px 0; color: #666; font-weight: 600; }
   .info td { padding: 4px 0; }
-  .moves { padding-left: 28px; }
-  .moves li { margin: 8px 0; }
-  .move { font-weight: 650; font-variant-numeric: tabular-nums; }
-  .comment { margin-top: 3px; color: #444; white-space: normal; }
+  .diagrams { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .diagram { margin: 0; break-inside: avoid; }
+  .diagram-title { font-size: 12px; color: #555; margin-bottom: 5px; }
+  .board-svg { display: block; width: 100%; height: auto; border: 1px solid #d0b078; }
+  .moves { list-style: none; padding: 0; margin: 0; }
+  .moves li { margin: 8px 0; padding-left: 0; }
+  .move { display: inline-block; min-width: 5.2em; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .node-name { margin-left: 8px; color: #555; font-size: 13px; }
+  .comment { margin-top: 3px; color: #444; }
   .muted { color: #777; }
-  @media print { body { margin: 0; padding: 0; max-width: none; } .board { max-width: 60%; } h2 { break-after: avoid; } }
+  @media print { body { margin: 0; padding: 0; max-width: none; } h2 { break-after: avoid; } .diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); } .diagram { break-inside: avoid; } }
 </style></head><body>
 <h1>${escapeHtml(title)}</h1>
-${image ? `<img class="board" src="${image}" alt="Go board at move ${route.length - 1}">` : ''}
 ${infoHtml}
-${currentComment}
+${diagramsHtml}
 ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
 <p class="muted">Exported from MultiGo Neo.</p>
 </body></html>`;
