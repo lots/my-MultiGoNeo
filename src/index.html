@@ -1457,6 +1457,7 @@
           <select id="export-format">
             <option value="html">HTML document</option>
             <option value="pdf">PDF (print)</option>
+            <option value="markdown">Markdown bundle (.zip)</option>
           </select>
         </label>
         <label class="dialog-field">Diagram every N moves
@@ -1471,7 +1472,7 @@
         <label class="check"><input id="export-moves" type="checkbox" checked> Include move list</label>
         <label class="check"><input id="export-info" type="checkbox" checked> Include game information</label>
       </div>
-      <p class="dialog-help">Exports from the root through the game tree. Set diagrams to 0 to draw only the final positions and branching points. HTML downloads a standalone file; PDF opens the browser print dialog where you can choose “Save as PDF”.</p>
+      <p class="dialog-help">Exports from the root through the game tree. Set diagrams to 0 to draw only the final positions and branching points. HTML downloads one file; PDF opens the print dialog; Markdown downloads a ZIP whose <code>markdown/</code> folder contains the .md file and its SVG diagrams.</p>
       <p class="picture-status" id="export-status" aria-live="polite"></p>
       <p class="dialog-error" id="export-error" role="alert" hidden></p>
     </div>

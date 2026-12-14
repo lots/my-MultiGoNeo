@@ -5316,7 +5316,7 @@
       parts.push(`<text x="9" y="${p.y + 4}" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#33240f">${svgEscape(label)}</text>`);
       parts.push(`<text x="${width - 8}" y="${p.y + 4}" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#33240f">${svgEscape(label)}</text>`);
     }
-    return `<svg class="board-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Go board ${cols} by ${rows}">${parts.join('')}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="board-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Go board ${cols} by ${rows}">${parts.join('')}</svg>`;
   }
 
   function collectExportData() {
@@ -5348,6 +5348,105 @@
     walk(tree.root, 0, 0);
     if (!figures.length) addFigure(tree.root, 0, 'final');
     return { records, figures, interval, includeVariations };
+  }
+
+  function markdownCell(value) {
+    return String(value ?? '').replaceAll('|', '\\|').replace(/\r?\n/g, ' ');
+  }
+
+  function buildMarkdownExport(data) {
+    const root = tree.root;
+    const title = [rootProperty('PB'), rootProperty('PW')].filter(Boolean).join(' vs ') || 'MultiGo Neo game';
+    const info = exportInfo.checked
+      ? [
+        ['Black', rootProperty('PB')], ['White', rootProperty('PW')],
+        ['Black rank', rootProperty('BR')], ['White rank', rootProperty('WR')],
+        ['Date', rootProperty('DT')], ['Result', rootProperty('RE')],
+        ['Komi', rootProperty('KM')], ['Rules', rootProperty('RU')],
+        ['Handicap', rootProperty('HA')],
+      ].filter(([, value]) => value)
+      : [];
+    const files = [];
+    const diagrams = data.figures.map((figure, index) => {
+      let board;
+      try { board = S.getBoard(tree, figure.node.id); } catch { return null; }
+      const name = exportNodeNames.checked && figure.name ? ` — ${figure.name}` : '';
+      const kind = figure.kind === 'branch' ? ' · branch point' : '';
+      const file = `diagrams/diagram-${String(index + 1).padStart(2, '0')}.svg`;
+      files.push({ path: `markdown/${file}`, text: `<?xml version="1.0" encoding="UTF-8"?>\n${buildBoardSvg(board)}` });
+      return { file, caption: `Diagram ${index + 1} · move ${figure.moveNo}${kind}${name}` };
+    }).filter(Boolean);
+    const lines = [`# ${title}`, ''];
+    if (info.length) {
+      lines.push('## Game information', '', '| Field | Value |', '| --- | --- |');
+      for (const [label, value] of info) lines.push(`| ${markdownCell(label)} | ${markdownCell(value)} |`);
+      lines.push('');
+    }
+    if (diagrams.length) {
+      lines.push('## Diagrams', '');
+      for (const diagram of diagrams) {
+        lines.push(`![${markdownCell(diagram.caption)}](${diagram.file})`, '', `*${diagram.caption}*`, '');
+      }
+    }
+    if (exportMoves.checked && data.records.length) {
+      lines.push('## Moves', '');
+      for (const record of data.records) {
+        const label = record.move || (record.moveNo ? `Move ${record.moveNo}` : 'Start');
+        const name = exportNodeNames.checked && record.name ? ` — *${record.name}*` : '';
+        lines.push(`${'  '.repeat(record.depth)}- **${label}**${name}`);
+        if (record.comment) {
+          for (const line of record.comment.split(/\r?\n/)) lines.push(`${'  '.repeat(record.depth + 1)}${line}`);
+        }
+      }
+      lines.push('');
+    }
+    lines.push('---', '', '*Exported from MultiGo Neo.*', '');
+    return { markdown: lines.join('\n'), files };
+  }
+
+  function crc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let i = 0; i < 8; i += 1) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function zipStore(files) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+    const u16 = (value) => [value & 0xFF, (value >>> 8) & 0xFF];
+    const u32 = (value) => [value & 0xFF, (value >>> 8) & 0xFF, (value >>> 16) & 0xFF, (value >>> 24) & 0xFF];
+    for (const file of files) {
+      const name = encoder.encode(file.path);
+      const data = encoder.encode(file.text);
+      const crc = crc32(data);
+      const local = new Uint8Array([
+        ...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0),
+        ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0),
+      ]);
+      chunks.push(local, name, data);
+      central.push({ name, crc, size: data.length, offset });
+      offset += local.length + name.length + data.length;
+    }
+    const centralStart = offset;
+    for (const entry of central) {
+      const header = new Uint8Array([
+        ...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0),
+        ...u32(entry.crc), ...u32(entry.size), ...u32(entry.size), ...u16(entry.name.length),
+        ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(entry.offset),
+      ]);
+      chunks.push(header, entry.name);
+      offset += header.length + entry.name.length;
+    }
+    chunks.push(new Uint8Array([
+      ...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(central.length), ...u16(central.length),
+      ...u32(offset - centralStart), ...u32(centralStart), ...u16(0),
+    ]));
+    return new Blob(chunks, { type: 'application/zip' });
   }
 
   function buildExportHtml() {
@@ -5427,6 +5526,26 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
     exportStatus.textContent = 'Preparing export…';
     exportError.hidden = true;
     try {
+      if (format === 'markdown') {
+        const data = collectExportData();
+        const bundle = buildMarkdownExport(data);
+        const files = [
+          { path: `markdown/${exportBaseName()}.md`, text: bundle.markdown },
+          ...bundle.files,
+        ];
+        const blob = zipStore(files);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${exportBaseName()}-markdown.zip`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        exportStatus.textContent = `Markdown bundle exported (${files.length} files).`;
+        log(`Exported ${link.download}.`);
+        return;
+      }
       const html = buildExportHtml();
       if (format === 'html') {
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
