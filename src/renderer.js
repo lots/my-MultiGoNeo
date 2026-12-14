@@ -5331,12 +5331,13 @@
     const records = [];
     const figures = [];
     const seenFigures = new Set();
+    let lineCounter = 1;
     const addFigure = (node, moveNo, kind, path) => {
       if (!node || seenFigures.has(node.id) || figures.length >= 200) return;
       seenFigures.add(node.id);
       figures.push({ node, moveNo, kind, name: exportNodeLabel(node), path: path.map((move) => ({ ...move })) });
     };
-    const walk = (node, depth, parentMoveNo, parentPath) => {
+    const walk = (node, depth, parentMoveNo, parentPath, lineId, lineLabel) => {
       const move = exportMoveText(node);
       const comment = exportComments.checked && node.data.C ? String(node.data.C[0] || '') : '';
       const name = exportNodeLabel(node);
@@ -5350,7 +5351,12 @@
       } else if (rawMove) {
         moveNo += 1;
       }
-      if (move || comment || name) records.push({ node, depth, moveNo, move, comment, name });
+      if (move || comment || name) {
+        records.push({
+          node, depth, moveNo, move, comment, name, lineId, lineLabel,
+          color: node.data.B ? 'B' : node.data.W ? 'W' : null,
+        });
+      }
       const children = node.children || [];
       if (children.length > 1 && exportBranches.checked) addFigure(node, moveNo, 'branch', path);
       if (interval > 0 && moveNo > 0 && moveNo % interval === 0) addFigure(node, moveNo, 'interval', path);
@@ -5358,10 +5364,12 @@
       const branchChildren = includeVariations ? children : children.slice(0, 1);
       branchChildren.forEach((child, index) => {
         const isVariation = children.length > 1 && index > 0;
-        walk(child, depth + (isVariation ? 1 : 0), moveNo, path);
+        const childLineId = isVariation ? lineCounter++ : lineId;
+        const childLineLabel = isVariation ? `Variation at move ${moveNo}` : lineLabel;
+        walk(child, depth + (isVariation ? 1 : 0), moveNo, path, childLineId, childLineLabel);
       });
     };
-    walk(tree.root, 0, 0, []);
+    walk(tree.root, 0, 0, [], 0, 'Main line');
     if (!figures.length) addFigure(tree.root, 0, 'final', []);
     const figureByNode = new Map(figures.map((figure) => [figure.node.id, figure]));
     for (const figure of figures) {
@@ -5382,6 +5390,70 @@
 
   function markdownCell(value) {
     return String(value ?? '').replaceAll('|', '\\|').replace(/\r?\n/g, ' ');
+  }
+
+  function exportMoveLines(records) {
+    const lines = new Map();
+    for (const record of records) {
+      if (!record.color) continue;
+      if (!lines.has(record.lineId)) lines.set(record.lineId, { label: record.lineLabel, records: [] });
+      lines.get(record.lineId).records.push(record);
+    }
+    return [...lines.values()];
+  }
+
+  function exportPairedRows(records) {
+    const rows = [];
+    let current = null;
+    for (const record of records) {
+      if (!current || current[record.color]) {
+        current = { B: null, W: null };
+        rows.push(current);
+      }
+      current[record.color] = record;
+    }
+    return rows;
+  }
+
+  function exportMoveCellHtml(record) {
+    if (!record) return '';
+    const coord = record.move.replace(/^[BW]\s/, '');
+    const name = exportNodeNames.checked && record.name ? `<span class="node-name">${escapeHtml(record.name)}</span>` : '';
+    const comment = record.comment ? `<div class="comment">${escapeHtml(record.comment).replaceAll('\n', '<br>')}</div>` : '';
+    return `<span class="move-coord">${escapeHtml(coord)}</span>${name}${comment}`;
+  }
+
+  function exportMoveTablesHtml(records) {
+    return exportMoveLines(records).map((line) => {
+      const rows = exportPairedRows(line.records);
+      if (!rows.length) return '';
+      return `<h3 class="line-title">${escapeHtml(line.label)}</h3>
+<table class="move-table"><thead><tr><th>#</th><th>Black</th><th>White</th></tr></thead><tbody>
+${rows.map((row, index) => `<tr><td class="num">${index + 1}</td><td>${exportMoveCellHtml(row.B)}</td><td>${exportMoveCellHtml(row.W)}</td></tr>`).join('')}
+</tbody></table>`;
+    }).join('');
+  }
+
+  function exportMoveCellMarkdown(record) {
+    if (!record) return '';
+    const coord = record.move.replace(/^[BW]\s/, '');
+    const name = exportNodeNames.checked && record.name ? ` — *${markdownCell(record.name)}*` : '';
+    const comment = record.comment ? `<br>${markdownCell(record.comment)}` : '';
+    return `${markdownCell(coord)}${name}${comment}`;
+  }
+
+  function exportMoveTablesMarkdown(records) {
+    const parts = [];
+    for (const line of exportMoveLines(records)) {
+      const rows = exportPairedRows(line.records);
+      if (!rows.length) continue;
+      parts.push(`### ${line.label}`, '', '| # | Black | White |', '| ---: | --- | --- |');
+      rows.forEach((row, index) => {
+        parts.push(`| ${index + 1} | ${exportMoveCellMarkdown(row.B)} | ${exportMoveCellMarkdown(row.W)} |`);
+      });
+      parts.push('');
+    }
+    return parts.join('\n');
   }
 
   function buildMarkdownExport(data) {
@@ -5419,16 +5491,8 @@
       }
     }
     if (exportMoves.checked && data.records.length) {
-      lines.push('## Moves', '');
-      for (const record of data.records) {
-        const label = record.move || (record.moveNo ? `Move ${record.moveNo}` : 'Start');
-        const name = exportNodeNames.checked && record.name ? ` — *${record.name}*` : '';
-        lines.push(`${'  '.repeat(record.depth)}- **${label}**${name}`);
-        if (record.comment) {
-          for (const line of record.comment.split(/\r?\n/)) lines.push(`${'  '.repeat(record.depth + 1)}${line}`);
-        }
-      }
-      lines.push('');
+      const tables = exportMoveTablesMarkdown(data.records);
+      if (tables) lines.push('## Moves', '', tables);
     }
     lines.push('---', '', '*Exported from MultiGo Neo.*', '');
     return { markdown: lines.join('\n'), files };
@@ -5502,15 +5566,8 @@
       const kind = figure.kind === 'branch' ? ' · branch point' : '';
       return `<figure class="diagram"><div class="diagram-title">Diagram ${index + 1} · move ${figure.moveNo}${kind}${name}</div>${buildBoardSvg(board, figure.moveNumbers)}</figure>`;
     }).join('');
-    const moves = exportMoves.checked
-      ? data.records.map((record) => {
-        const label = record.move || (record.moveNo ? `Move ${record.moveNo}` : 'Start');
-        const name = exportNodeNames.checked && record.name ? `<span class="node-name">${escapeHtml(record.name)}</span>` : '';
-        const comment = record.comment ? `<div class="comment">${escapeHtml(record.comment).replaceAll('\n', '<br>')}</div>` : '';
-        return `<li style="margin-left:${record.depth * 1.4}rem"><span class="move">${escapeHtml(label)}</span>${name}${comment}</li>`;
-      }).join('')
-      : '';
-    const movesHtml = moves ? `<h2>Moves</h2><ul class="moves">${moves}</ul>` : '';
+    const moves = exportMoves.checked ? exportMoveTablesHtml(data.records) : '';
+    const movesHtml = moves ? `<h2>Moves</h2>${moves}` : '';
     const diagramsHtml = diagrams ? `<h2>Diagrams</h2><div class="diagrams">${diagrams}</div>` : '';
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
@@ -5526,9 +5583,12 @@
   .diagram { margin: 0; break-inside: avoid; }
   .diagram-title { font-size: 12px; color: #555; margin-bottom: 5px; }
   .board-svg { display: block; width: 100%; height: auto; border: 1px solid #d0b078; }
-  .moves { list-style: none; padding: 0; margin: 0; }
-  .moves li { margin: 8px 0; padding-left: 0; }
-  .move { display: inline-block; min-width: 5.2em; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .line-title { margin: 18px 0 6px; font-size: 14px; color: #555; }
+  .move-table { width: 100%; border-collapse: collapse; margin: 0 0 18px; break-inside: avoid; }
+  .move-table th, .move-table td { border: 1px solid #d0d0d0; padding: 6px 9px; vertical-align: top; text-align: left; }
+  .move-table th { background: #f2f2f2; font-size: 13px; }
+  .move-table td.num { width: 3em; text-align: right; color: #666; font-variant-numeric: tabular-nums; }
+  .move-coord { font-weight: 650; font-variant-numeric: tabular-nums; }
   .node-name { margin-left: 8px; color: #555; font-size: 13px; }
   .comment { margin-top: 3px; color: #444; }
   .muted { color: #777; }
