@@ -900,7 +900,7 @@
     Info: '信息', Comment: '注释', 'Game Tree': '棋谱树', Message: '消息', Clear: '清除',
     Black: '黑方', 'Black rank': '黑方段位', 'Black team': '黑方队伍',
     White: '白方', 'White rank': '白方段位', 'White team': '白方队伍',
-    Result: '结果', Komi: '贴目', Handicap: '让子', Rules: '规则', Date: '日期', Time: '时间',
+    Result: '结果', Komi: '贴目', Handicap: '让子', Rules: '规则', Date: '日期', 'Time limit (s)': '限时（秒）',
     Event: '赛事', Place: '地点', Round: '轮次', 'Game name': '对局名称',
     User: '用户', Source: '来源', Copyright: '版权', Annotation: '备注',
     'Game comment': '对局注释',
