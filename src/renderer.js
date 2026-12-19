@@ -363,6 +363,7 @@
     zoom: 1,
     showTree: true,
     showInfo: true,
+    showEditComment: true,
     showNodeName: true,
     showVariations: true,
     showMessage: true,
@@ -442,6 +443,7 @@
         zoom: clamp(Number(parsed.zoom) || 1, 0.5, 2),
         showTree: parsed.showTree !== false,
         showInfo: parsed.showInfo !== false,
+    showEditComment: parsed.showEditComment !== false,
         showNodeName: parsed.showNodeName !== false,
         showVariations: parsed.showVariations !== false,
         showMessage: parsed.showMessage !== false,
@@ -878,7 +880,7 @@
     Sidebar: '侧栏', 'Node Name': '节点名称', Messages: '消息',
     README: 'README', Features: '功能', Tutorial: '教程',
     'README (PDF)': 'README (PDF)', 'Features (PDF)': '功能 (PDF)', 'Tutorial (PDF)': '教程 (PDF)',
-    'Show Go Bowls': '显示棋钵', Rules: '规则',
+    'Show Go Bowls': '显示棋钵', 'Show Edit Comment': '显示注释编辑框', Rules: '规则',
     Estimate: '形势判断', Score: '计算胜负', 'Score Result': '计算胜负',
     'Toggle group status.': '点击切换棋块状态。',
     'Please select dead stones.': '请选择死子。',
@@ -2007,6 +2009,16 @@
     refreshCountLayout();
     syncMenuState();
     log(settings.showBowls ? 'Go bowls shown while counting.' : 'Go bowls hidden.');
+  }
+
+  function toggleShowEditComment() {
+    settings.showEditComment = settings.showEditComment === false;
+    saveSettings();
+    renderComment();
+    syncMenuState();
+    log(settings.showEditComment
+      ? 'Comment edit field shown.'
+      : 'Comment edit field hidden; the rendered comment remains visible.');
   }
 
   function writeCountResult() {
@@ -4098,7 +4110,7 @@
     if (!node) return;
     const text = node.data.C?.[0] || '';
     commentTitle.textContent = node.parentId == null ? t('Root node') : `${t('Node')} ${nodeMoveNumber()}: ${nodeLabel(node, gameSize())}`;
-    commentInput.hidden = readOnly;
+    commentInput.hidden = readOnly || settings.showEditComment === false;
     commentInput.disabled = readOnly;
     commentPreview.hidden = false;
     if (commentNodeId !== node.id || document.activeElement !== commentInput) {
@@ -4250,6 +4262,7 @@
     setMenuItemChecked('toggle-white-first', settings.whiteFirst);
     setMenuItemChecked('toggle-bowls', !portraitLayout && settings.showBowls !== false);
     setMenuItemDisabled('toggle-bowls', portraitLayout);
+    setMenuItemChecked('toggle-show-edit-comment', settings.showEditComment !== false);
     setMenuItemChecked('toggle-auto-layout', settings.autoLayout !== false);
     setMenuItemChecked('toggle-bar-overflow', narrowBars() || settings.barOverflow === 'scroll');
     setMenuItemDisabled('toggle-bar-overflow', narrowBars());
@@ -6228,6 +6241,12 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
 
   function focusComment() {
     setTab('comment');
+    if (!readOnly && settings.showEditComment === false) {
+      settings.showEditComment = true;
+      saveSettings();
+      renderComment();
+      syncMenuState();
+    }
     if (!readOnly) commentInput.focus();
   }
 
@@ -6567,6 +6586,7 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
     estimate: () => toggleCountMode('estimate'),
     score: () => toggleCountMode('score'),
     'toggle-bowls': toggleGoBowls,
+    'toggle-show-edit-comment': toggleShowEditComment,
     'toggle-auto-layout': toggleAutoLayout, 'toggle-hor-ver': toggleHorizontalVertical,
     'toggle-bar-overflow': toggleBarOverflow,
     'copy-position-link': copyPositionLink,
