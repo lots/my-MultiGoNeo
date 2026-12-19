@@ -882,7 +882,7 @@
     Sidebar: '侧栏', 'Node Name': '节点名称', Messages: '消息',
     README: 'README', Features: '功能', Tutorial: '教程',
     'README (PDF)': 'README (PDF)', 'Features (PDF)': '功能 (PDF)', 'Tutorial (PDF)': '教程 (PDF)',
-    'Show Go Bowls': '显示棋钵', 'Show Edit Comment': '显示注释编辑框', Rules: '规则',
+    'Show Go Bowls': '显示棋钵', 'Show Edit Comment': '显示注释编辑框', 'Minimum Layout': '最小布局', Rules: '规则',
     Estimate: '形势判断', Score: '计算胜负', 'Score Result': '计算胜负',
     'Toggle group status.': '点击切换棋块状态。',
     'Please select dead stones.': '请选择死子。',
@@ -1008,6 +1008,7 @@
   let filePath = null;
   let browserSaveHandle = null;
   let infoFocusSnapshot = null;
+let minimumLayoutEnteredFullScreen = false;
   let dirty = false;
   let allowDirtyUnload = false;
   let quitInProgress = false;
@@ -6616,7 +6617,7 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
     'customize-traverse': () => openToolbarCustomize('traverse'),
     'customize-play': () => openToolbarCustomize('play'),
     'customize-view': () => openToolbarCustomize('view'),
-    'reset-layout': resetLayout, 'copy-sgf': copySgf, 'paste-sgf': pasteSgf,
+    'minimum-layout': minimumLayout, 'reset-layout': resetLayout, 'copy-sgf': copySgf, 'paste-sgf': pasteSgf,
     'clear-recents': clearRecentFiles,
     'clear-messages': clearMessages, 'toggle-turn': toggleTurn,
     'engine-manage': () => window.MultiGoEngine && window.MultiGoEngine.manageEngines(),
@@ -7216,14 +7217,62 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
   function clearMessages() { statuslog.replaceChildren(); log('Messages cleared.'); }
   clearMessageButton.addEventListener('click', clearMessages);
 
+  function minimumLayout() {
+    settings.showToolbar = false;
+    settings.showEditComment = false;
+    settings.showNodeName = false;
+    settings.showVariations = false;
+    settings.showMessage = false;
+    settings.showInfo = true;
+    settings.showTree = true;
+    settings.treeOpen = true;
+    saveSettings();
+    applyShowToolbar();
+    setTab('comment');
+    applyViewState();
+    renderComment();
+    syncMenuState();
+    requestAnimationFrame(resizeBoard);
+    if (isElectron && typeof desktop.setFullScreen === 'function') {
+      const current = typeof desktop.isFullScreen === 'function' ? desktop.isFullScreen() : Promise.resolve(false);
+      Promise.resolve(current).then((full) => {
+        if (full) return false;
+        minimumLayoutEnteredFullScreen = true;
+        return desktop.setFullScreen(true);
+      }).catch(() => { minimumLayoutEnteredFullScreen = false; });
+    } else if (!document.fullscreenElement && typeof document.documentElement.requestFullscreen === 'function') {
+      minimumLayoutEnteredFullScreen = true;
+      document.documentElement.requestFullscreen({ navigationUI: 'hide' })
+        .catch(() => { minimumLayoutEnteredFullScreen = false; });
+    }
+    log('Minimum layout applied.');
+  }
+
   function resetLayout() {
     infoFocusSnapshot = null;
     if (infoDone) infoDone.hidden = true;
     settings.portraitBoardPct = 72;
+    settings.showToolbar = true;
+    settings.showEditComment = true;
+    settings.showNodeName = true;
+    settings.showVariations = true;
+    settings.showMessage = true;
+    settings.showInfo = true;
+    settings.showTree = true;
+    settings.treeOpen = true;
+    settings.messageOpen = true;
+    if (minimumLayoutEnteredFullScreen) {
+      minimumLayoutEnteredFullScreen = false;
+      if (isElectron && typeof desktop.setFullScreen === 'function') void desktop.setFullScreen(false);
+      else if (document.fullscreenElement && typeof document.exitFullscreen === 'function') void document.exitFullscreen();
+    }
     saveSettings();
+    applyShowToolbar();
     if (portraitLayout) sizePortraitBoard();
     applyLayout({ ...DEFAULT_LAYOUT });
     applyViewState();
+    renderComment();
+    syncMenuState();
     log('Panel layout reset.');
   }
 
