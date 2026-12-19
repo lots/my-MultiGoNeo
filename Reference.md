@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.38</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.39</span>
 
 **Last updated 2026-12-19**
 
@@ -112,21 +112,14 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 | Coordinates | None, **A1**, **1–1**, **四4**; labels on all four sides |
 | Move Numbers | None, All, Last 10/25/50, Custom… |
 | Numbering | Game Start or Variation Start |
-| Show Next Moves | Candidate markers for the current branch |
-| Show Sibling Variations | Sibling branch letters |
-| Show Go Bowls | Captured-stone bowls during Japanese play |
-| Show Edit Comment | Hide/show the comment edit textarea; rendered comment text stays visible |
-| Zoom In / Out / Reset Zoom | Board zoom around the current centre |
-| Rotate Clockwise | Display-only 90° rotation |
-| Flip Horizontally / Vertically | Display-only mirroring |
-| Reset Board | `G` — clears rotation/flips |
-| Swap Player Sides | Moves Black to the top and swaps the bowls |
+| Show Toolbar | Hide/show the main toolbar; the choice is remembered and the workspace reclaims the height |
+| **Board Display** submenu | Show Next Moves, Show Sibling Variations, Show Go Bowls, Show Edit Comment |
+| **Board** submenu | Rotate Clockwise, Flip Horizontally/Vertically, Reset Board (`G`), Swap Player Sides |
+| **Zoom** submenu | Zoom In, Zoom Out, Reset Zoom |
 | Toggle Full Screen | `F11` |
-| Show Info Tabs / Node Name / Variations / Game Tree / Messages | Independent sidebar section visibility |
-| Responsive Layout | Automatic portrait/desktop layout below 1120 px |
-| Hor./Ver. | Force vertical (checked) or horizontal layout; also on the View toolbar |
-| Scroll Menu and Tool Bars | One-row scrolling bars instead of wrapping; forced automatically at ≤820 px |
-| Reset Panel Layout | Restores the default splitter positions |
+| **Panels** submenu | Show Info Tabs / Node Name / Variations / Game Tree / Messages; Responsive Layout; Hor./Ver.; Scroll Menu and Tool Bars; Reset Panel Layout |
+| Copy Position Link | Copies the current position link |
+| Clear Messages | Clears the message log |
 
 ### 2.6 Tools
 

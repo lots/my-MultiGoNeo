@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.38</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.39</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,7 +21,8 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.38 build** expands **File → Export** with variations, configurable diagrams, branch
+The **1.1.39 build** adds **View → Show Toolbar** and groups display, board, zoom and panel
+commands into submenus. The **1.1.38 build** expands **File → Export** with variations, configurable diagrams, branch
 diagrams, node names, numbered stones, table move lists and Markdown bundles; adds **View → Show
 Edit Comment**; and clarifies the **Time limit (s)** label. The 1.1.37 build adds **File → Export**
 for game records in HTML and PDF, and fixes Erase for Drago point-only `LB` markers. The 1.1.36 build extends Erase to markers, lines, arrows and dim
@@ -80,6 +81,17 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.39
+
+Released 2026-12-19. The Windows artifacts are `MultiGo-Neo-1.1.39-setup.exe` and
+`MultiGo-Neo-1.1.39-portable.exe`, plus `MultiGo-Neo-1.1.39-web.zip` for the browser build.
+
+- **View → Show Toolbar** — check or uncheck the main toolbar. The workspace reclaims the height
+  when hidden, and the choice is remembered.
+- **Grouped View menu** — shorter, easier-to-scan submenus: **Board Display**, **Board**, **Zoom**
+  and **Panels**. Existing display/board/zoom/panel commands and shortcuts remain available inside
+  them.
 
 ### Version 1.1.38
 
@@ -1568,7 +1580,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.38-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.39-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1576,7 +1588,7 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.38-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.39-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
@@ -1701,9 +1713,9 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.38-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.38-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.38-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.39-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.39-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.39-web.zip` — portable web build, written by `npm run dist:web`.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 
