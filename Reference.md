@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.37</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.38</span>
 
-**Last updated 2026-12-12**
+**Last updated 2026-12-19**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -39,7 +39,7 @@ session; preferences, recents and layout are shared.
 | Save SGF | `Ctrl+S` | Saves over the current file (download in the browser) |
 | Save SGF As… | `Ctrl+Shift+S` | Saves a copy under a new name |
 | Save Board as Picture | `Ctrl+Q` | Exports PNG/JPEG, whole board or a dragged region |
-| Export… | — | Exports the game record as standalone HTML or opens the PDF print dialog |
+| Export… | — | Exports the game record as standalone HTML, PDF print, or Markdown bundle (.zip) |
 | Quit | `Ctrl+Shift+Q` | Exits, after the unsaved-changes prompt |
 
 ### 2.2 Edit
@@ -115,6 +115,7 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 | Show Next Moves | Candidate markers for the current branch |
 | Show Sibling Variations | Sibling branch letters |
 | Show Go Bowls | Captured-stone bowls during Japanese play |
+| Show Edit Comment | Hide/show the comment edit textarea; rendered comment text stays visible |
 | Zoom In / Out / Reset Zoom | Board zoom around the current centre |
 | Rotate Clockwise | Display-only 90° rotation |
 | Flip Horizontally / Vertically | Display-only mirroring |
@@ -245,7 +246,7 @@ sheet.
 | UI | What it does |
 |---|---|
 | **Preferences** | Board (theme, brightness, coordinates, default size, fast-step count), Stones (texture), Markers & Numbers, Other (title result), Traverse (sounds, autoplay, variation preference), Edit (komi, White first, right-click undo, Read Only, SGF size limit) |
-| **Info** | Game Information fields: players, ranks, teams, komi, handicap, result, rules, date, time |
+| **Info** | Game Information fields: players, ranks, teams, komi, handicap, result, rules, date, time limit (`TM`, seconds) |
 | **Comment** | Markdown editor with rendered preview and A−/A+ display size |
 | **Engine** | Engine selector, Attach/Detach, Manage, Generate Move, Analysis, console |
 | **Score** | Rules selector, dead-stone toggling, Chinese/Japanese/Area/Territory totals, audit tables, Write RE, Done |
@@ -254,7 +255,7 @@ sheet.
 | **Game Tree** | Move nodes, branches, collapse toggles, click to navigate |
 | **Messages** | SGF/property log, status and warnings |
 | **Save Board as Picture** | Filename, PNG/JPEG, size, spacing, coordinates, grayscale, dead stones, drag selection |
-| **Export Game** | HTML download or PDF print, with game info/comments/move-list options |
+| **Export Game** | HTML download, PDF print, or Markdown bundle; format, diagram interval, variations, branch diagrams, node names, comments, move table and game info options |
 | **Manage Engines** | Engine rows with name/path/arguments; Reload File |
 | **Keyboard Shortcuts** | `F1` reference sheet |
 | **About** | Version and build information |

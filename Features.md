@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.37</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.38</span>
 
-**Updated:** 2026-12-12 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.37](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.37)
+**Updated:** 2026-12-19 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.38](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.38)
 
 This document tabulates every direct feature request captured during the project's working
 sessions, what was delivered, and when it first shipped. A second section lists the notable
@@ -10,8 +10,9 @@ full manual live in [README.md](README.md).
 **Status key:** ✅ released · 🧪 verified in source and covered by a check · 📦 packaged in the
 installer, portable build and web zip.
 
-> **Latest (1.1.37): File → Export and Drago LB cleanup.** Game records export to HTML/PDF, and
-> Erase now removes Drago point-only LB markers. The 1.1.36 erase coverage and earlier features remain.
+> **Latest (1.1.38): richer Export Game, Markdown bundles and Show Edit Comment.** Exports now
+> cover variations, interval/branch diagrams, node names, numbered stones and table move lists;
+> the comment editor can be hidden while keeping rendered comments. The 1.1.37 features remain.
 
 ---
 
@@ -49,7 +50,7 @@ installer, portable build and web zip.
 | 28 | Put **Rotate / Flip / Reset** on the View toolbar and expose them in Customize Toolbar. | View toolbar has Zoom Out/In, Rotate CW, Flip H, Flip V, Reset Board and Full Screen; the View Toolbar checklist lists all seven and persists visibility. | ✅🧪📦 | 1.1.28 |
 | 24 | Where a function duplicates an **Advanced** command elsewhere, keep Advanced and remove the duplicate. | Removed Edit → Cut All After/Shift Variation/Clear Node Markup/Copy SGF/Paste SGF and Tools → Copy SGF/Load SGF. Advanced retains Delete All After Current, Move Branch Up/Down, Clear Node Markup and Copy/Paste SGF. | ✅🧪📦 | 1.1.24 |
 | 26 | Add a **Hor./Ver.** switch under View to toggle horizontal or vertical display layout. | View → Hor./Ver. forces vertical (board top/Sidebar below) or horizontal (board left/Sidebar right), persists the choice, and marking Responsive Layout returns to automatic orientation. | ✅🧪📦 | 1.1.29 |
-| 27 | Put the app icon and a prominent version number in each documentation title. | README, Features, Tutorial and Reference headings start with the 32px app icon and end with “Version 1.1.37”; PDFs embed the icon. | ✅🧪📦 | 1.1.29 |
+| 27 | Put the app icon and a prominent version number in each documentation title. | README, Features, Tutorial and Reference headings start with the 32px app icon and end with “Version 1.1.38”; PDFs embed the icon. | ✅🧪📦 | 1.1.29 |
 | 29 | Put **View → Hor./Ver.** on the View toolbar and in **Options → Customize Toolbar → View Toolbar**. | The new toolbar button follows Full Screen and uses the Toggle_layout-derived SVG; its pressed state follows vertical/horizontal layout and it can be hidden/restored in the View Toolbar checklist. | ✅🧪📦 | 1.1.30 |
 | 30 | Keep the **BLACK/WHITE** seat labels and each player's bowl fixed when the goban is flipped or rotated; place the bowl at each player's lower-right hand. | `positionBowls()` is now seat-only: flips and rotation redraw the board but never mirror or relocate the labels or bowls; the bottom bowl stays lower-right and the top bowl beside the top edge. | ✅🧪📦 | 1.1.31 |
 | 31 | On phones and very narrow browser windows, switch the menu bar and toolbar automatically to one-line scrolling mode to maximize the goban. | At ≤820 px both bars force Scrolling mode, each exactly one row high with horizontal scrolling; the manual toggle is disabled there. Wider windows keep the remembered wrap/scroll choice. | ✅🧪📦 | 1.1.32 |
@@ -62,6 +63,12 @@ installer, portable build and web zip.
 | 38 | Support drag-select erasing of all stones/markers in an area. | Press-drag-release shows a translucent rectangle; stones, markers and labels inside are erased, while lines/arrows crossing it and dim areas overlapping it are removed. | ✅🧪📦 | 1.1.36 |
 | 39 | Add a Drago-style **File → Export** for game records. | Exports a standalone HTML document or opens the PDF print dialog, with options for game info, comments and move list; includes the current board diagram and main line. | ✅🧪📦 | 1.1.37 |
 | 40 | Remove Drago point-only `LB` markers when erasing. | Erase now matches both `aa` and `aa:text` forms and drops empty `LB[]`; a full-board erase leaves no stray LB property. | ✅🧪📦 | 1.1.37 |
+| 41 | Add detailed Export Game controls: variations, diagram interval, branch diagrams and node names. | Export options include Include Variations, Diagram every N moves, Diagram at branching nodes and Include node names. | ✅🧪📦 | 1.1.38 |
+| 42 | Add Markdown as an Export Game format, keeping Markdown documents in a separate subfolder. | Markdown bundle (.zip) contains `markdown/<game>.md` and `markdown/diagrams/*.svg` with relative references. | ✅🧪📦 | 1.1.38 |
+| 43 | Show move numbers on diagram stones without repeating earlier numbers. | Each figure numbers only stones placed since the previous figure on that branch; move captions use absolute move numbers. | ✅🧪📦 | 1.1.38 |
+| 44 | Present the move list as paired Black and White table columns and default it off. | HTML/PDF/Markdown move lists use # / Black / White tables; Include move list is unchecked by default. | ✅🧪📦 | 1.1.38 |
+| 45 | Add View → Show Edit Comment to hide/show the comment editor while keeping rendered text. | Checkbox controls the textarea only; the comment preview, font controls and current Comment tab remain. Edit Node Comment restores the editor. | ✅🧪📦 | 1.1.38 |
+| 46 | Clarify the game-info Time field as the SGF TM time limit. | Label is now Time limit (s), placeholder notes seconds, and Chinese shows 限时（秒）. | ✅🧪📦 | 1.1.38 |
 
 ### 1.1 Request notes
 
@@ -233,5 +240,5 @@ version-independent registry keys). It is not a side-by-side installer:
 
 ---
 
-*Feature register for MultiGo Neo 1.1.37. For usage, shortcuts and SGF details see
+*Feature register for MultiGo Neo 1.1.38. For usage, shortcuts and SGF details see
 [README.md](README.md). For command lookup see [Reference.md](Reference.md).*
