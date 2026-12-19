@@ -491,9 +491,6 @@
               </button>
             </div>
           </div>
-          <button type="button" class="menu-item" role="menuitemcheckbox" data-action="toggle-auto-layout" aria-checked="true">
-            <span class="menu-check" aria-hidden="true"></span><span class="menu-label">Responsive Layout</span>
-          </button>
           <button type="button" class="menu-item" role="menuitemcheckbox" data-action="toggle-hor-ver" aria-checked="false">
             <span class="menu-check" aria-hidden="true"></span><span class="menu-label">Hor./Ver.</span>
           </button>
@@ -1327,6 +1324,9 @@
 
         <section class="setup-panel" data-setup-panel="other" hidden>
           <h3>Other</h3>
+          <div class="setup-row"><label for="setup-auto-layout">Layout</label>
+            <label class="check"><input id="setup-auto-layout" type="checkbox"> Responsive Layout</label>
+          </div>
           <div class="setup-row"><label for="setup-result-title">Title</label>
             <label class="check"><input id="setup-result-title" type="checkbox"> Show game result in title</label>
           </div>

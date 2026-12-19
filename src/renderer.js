@@ -292,6 +292,7 @@
   const setupNumbers = $('#setup-numbers');
   const setupNumbering = $('#setup-numbering');
   const setupLabelChar = $('#setup-label-char');
+  const setupAutoLayout = $('#setup-auto-layout');
   const setupResultTitle = $('#setup-result-title');
   const setupSound = $('#setup-sound');
   const setupDelay = $('#setup-delay');
@@ -7303,6 +7304,7 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
     setupNumbers.value = limit < 0 ? 'none' : limit === 0 ? 'all' : [10, 25, 50].includes(limit) ? String(limit) : 'all';
     setupNumbering.value = settings.moveNumbersMode;
     setupLabelChar.value = settings.labelStartChar;
+    setupAutoLayout.checked = settings.autoLayout !== false;
     setupResultTitle.checked = settings.showResultInTitle;
     setupSound.checked = settings.soundEnabled;
     setupDelay.value = String(settings.autoPlayDelay);
@@ -7338,6 +7340,8 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
       moveNumberLimit: Number.isFinite(limit) ? limit : -1,
       moveNumbersMode: setupNumbering.value,
       labelStartChar: (setupLabelChar.value || 'A').slice(0, 1).toUpperCase() || 'A',
+      autoLayout: setupAutoLayout.checked,
+      layoutOrientation: setupAutoLayout.checked ? 'auto' : settings.layoutOrientation,
       showResultInTitle: setupResultTitle.checked,
       soundEnabled: setupSound.checked,
       autoPlayDelay: clamp(Number(setupDelay.value) || 1000, 200, 5000),
@@ -7358,6 +7362,7 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
     setTheme(theme, { persist: false, silent: true });
     applyBoardAppearance();
     setupDialog.close();
+    updateResponsiveLayout();
     renderAll();
     syncMenuSelects();
     updateTitle();
@@ -7382,6 +7387,7 @@ ${movesHtml || '<p class="muted">No moves on this branch.</p>'}
     setupNumbers.value = 'none';
     setupNumbering.value = DEFAULT_SETTINGS.moveNumbersMode;
     setupLabelChar.value = DEFAULT_SETTINGS.labelStartChar;
+    setupAutoLayout.checked = DEFAULT_SETTINGS.autoLayout !== false;
     setupResultTitle.checked = DEFAULT_SETTINGS.showResultInTitle;
     setupSound.checked = DEFAULT_SETTINGS.soundEnabled;
     setupDelay.value = String(DEFAULT_SETTINGS.autoPlayDelay);
