@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.39</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.40</span>
 
-**Last updated 2026-12-19**
+**Last updated 2026-12-21**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -117,7 +117,9 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 | **Board** submenu | Rotate Clockwise, Flip Horizontally/Vertically, Reset Board (`G`), Swap Player Sides |
 | **Zoom** submenu | Zoom In, Zoom Out, Reset Zoom |
 | Toggle Full Screen | `F11` |
-| **Panels** submenu | Show Info Tabs / Node Name / Variations / Game Tree / Messages; Responsive Layout; Hor./Ver.; Scroll Menu and Tool Bars; Reset Panel Layout |
+| **Panels** submenu | Show Info Tabs / Node Name / Variations / Game Tree / Messages; Hor./Ver.; Scroll Menu and Tool Bars |
+| Minimum Layout | Hides toolbar, editor, Node Name, Variations and Messages; keeps Info/Comment and Game Tree visible; enters full screen |
+| Reset Panel Layout | Restores toolbar/editor/panels, resets splitters and exits full screen when entered by Minimum Layout |
 | Copy Position Link | Copies the current position link |
 | Clear Messages | Clears the message log |
 
@@ -132,7 +134,7 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 
 | Command | Description |
 |---|---|
-| Preferences… | Single dialog with Board, Stones, Markers & Numbers, Other, Traverse and Edit categories |
+| Preferences… | Single dialog with Board, Stones, Markers & Numbers, Other (Responsive Layout and title settings), Traverse and Edit categories |
 | Customize Toolbar → Main Toolbar… | Checklist of Main-toolbar buttons |
 | Customize Toolbar → Edit Toolbar… | Checklist of Edit-toolbar buttons |
 | Customize Toolbar → Option Toolbar… | Checklist of Option-toolbar buttons |
@@ -238,7 +240,7 @@ sheet.
 
 | UI | What it does |
 |---|---|
-| **Preferences** | Board (theme, brightness, coordinates, default size, fast-step count), Stones (texture), Markers & Numbers, Other (title result), Traverse (sounds, autoplay, variation preference), Edit (komi, White first, right-click undo, Read Only, SGF size limit) |
+| **Preferences** | Board (theme, brightness, coordinates, default size, fast-step count), Stones (texture), Markers & Numbers, Other (Responsive Layout, title result), Traverse (sounds, autoplay, variation preference), Edit (komi, White first, right-click undo, Read Only, SGF size limit) |
 | **Info** | Game Information fields: players, ranks, teams, komi, handicap, result, rules, date, time limit (`TM`, seconds) |
 | **Comment** | Markdown editor with rendered preview and A−/A+ display size |
 | **Engine** | Engine selector, Attach/Detach, Manage, Generate Move, Analysis, console |
