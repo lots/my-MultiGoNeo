@@ -1,6 +1,7 @@
 'use strict';
 
 const { app, BrowserWindow, Menu, dialog, ipcMain, session, shell } = require('electron');
+const fsSync = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
@@ -88,6 +89,31 @@ function sgfPathFromArgs(argv) {
 let pendingOpenFile = sgfPathFromArgs(process.argv);
 
 const DOCUMENTATION_FILES = new Set(['README.pdf', 'Features.pdf', 'Tutorial.pdf', 'Reference.pdf']);
+const DOWNLOADS_URL = 'https://github.com/lots/my-MultiGoNeo/releases';
+
+// PDF manuals are an optional download (MultiGo-Neo-<version>-docs.zip) so the
+// app, installer and web build stay small. Help menu items open them from
+// wherever the user extracted them: beside the installed exe, beside the
+// portable exe (electron-builder exposes that folder as PORTABLE_EXECUTABLE_DIR)
+// or, during development, from the repository root.
+function documentationDirs() {
+  const dirs = [];
+  if (process.env.PORTABLE_EXECUTABLE_DIR) dirs.push(process.env.PORTABLE_EXECUTABLE_DIR);
+  if (app.isPackaged) dirs.push(path.dirname(process.execPath));
+  else dirs.push(path.join(__dirname, '..'));
+  return [...new Set(dirs)];
+}
+
+function findDocumentation(name) {
+  if (!DOCUMENTATION_FILES.has(name)) return null;
+  for (const dir of documentationDirs()) {
+    const candidate = path.join(dir, name);
+    try {
+      if (fsSync.statSync(candidate).isFile()) return candidate;
+    } catch {}
+  }
+  return null;
+}
 
 function createWindow(initialFile = null) {
   const win = new BrowserWindow({
@@ -185,11 +211,33 @@ function registerIpc() {
     createWindow();
   });
 
-  ipcMain.handle('app:open-doc', async (_event, name) => {
+  ipcMain.handle('app:open-doc', async (event, name) => {
     if (!DOCUMENTATION_FILES.has(name)) return { ok: false, error: 'Unknown documentation file.' };
-    const docPath = app.isPackaged
-      ? path.join(path.dirname(process.execPath), name)
-      : path.join(__dirname, '..', name);
+    const docPath = findDocumentation(name);
+    if (!docPath) {
+      // The PDF manuals are an optional download so the app stays small.
+      // Explain where to get them instead of failing silently.
+      const options = {
+        type: 'info',
+        title: 'MultiGo Neo',
+        message: `${name} is not installed`,
+        detail:
+          'The PDF manuals are an optional download and are not part of the app, installer or web build. ' +
+          `Download MultiGo-Neo-${app.getVersion()}-docs.zip from the Releases page and extract the PDFs beside the app ` +
+          '(or beside the portable exe / index.html).\n\n' +
+          `The Markdown manual ${name.replace(/\.pdf$/i, '.md')} is already included in the app folder.`,
+        buttons: ['Open Releases Page', 'Close'],
+        defaultId: 0,
+        cancelId: 1,
+        noLink: true,
+      };
+      const win = windowFrom(event);
+      const { response } = win
+        ? await dialog.showMessageBox(win, options)
+        : await dialog.showMessageBox(options);
+      if (response === 0) await shell.openExternal(DOWNLOADS_URL);
+      return { ok: false, missing: true, error: 'PDF manual is not installed.' };
+    }
     const error = await shell.openPath(docPath);
     return error ? { ok: false, error } : { ok: true, path: docPath };
   });

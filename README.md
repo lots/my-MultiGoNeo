@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.40</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.41</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,7 +21,9 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.40 build** adds **View → Minimum Layout**, makes **Reset Panel Layout** restore the full
+The **1.1.41 build** adds a hover/focus **mini goban preview** for Game Tree nodes and
+Variations rows, customizable **menu shortcuts** under Preferences, and optional PDF manuals as
+a separate docs archive. The **1.1.40 build** adds **View → Minimum Layout**, makes **Reset Panel Layout** restore the full
 workspace preset, and moves **Responsive Layout** to **Options → Preferences → Other**. The
 **1.1.39 build** adds **View → Show Toolbar** and groups display, board, zoom and panel
 commands into submenus. The **1.1.38 build** expands **File → Export** with variations, configurable diagrams, branch
@@ -83,6 +85,29 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.41
+
+Released 2026-12-22. The Windows artifacts are `MultiGo-Neo-1.1.41-setup.exe` and
+`MultiGo-Neo-1.1.41-portable.exe`, plus `MultiGo-Neo-1.1.41-web.zip` for the browser build.
+The optional PDF manuals are published separately as `MultiGo-Neo-1.1.41-docs.zip`.
+
+- **Mini goban branch preview** — hover or keyboard-focus a **Game Tree** node or a **Variations**
+  row to see a floating board for that node/branch. The latest move has a red ring, the current
+  node and main board do not change, and native hover tooltips are suppressed while the preview is
+  visible. Enable/disable under **View → Board Display → Show Mini Goban**; default shortcut
+  **`Ctrl+Shift+M`**.
+- **Customizable menu shortcuts** — **Options → Preferences… → Shortcuts** lists 22 menu commands.
+  Click a shortcut and press a new combination; search, reset one or all, clear with Backspace, and
+  cancel capture with Escape. Conflicts and reserved shortcuts are rejected; labels in menus and
+  the Keyboard Shortcuts help update automatically, and changes persist. Navigation, typing,
+  function-key and tool shortcuts remain fixed.
+- **Smaller downloads** — the four PDF manuals are no longer packed into the installer, portable
+  exe or web zip. They ship as the optional `MultiGo-Neo-<version>-docs.zip` (with downscaled
+  screenshots, about 6.4 MB); the Markdown manuals stay bundled. **Help → Get PDF Manuals…** opens
+  the Releases page, and extracting the archive beside the app, the portable exe or `index.html`
+  makes the existing Help → `README (PDF)` / `Features (PDF)` / `Tutorial (PDF)` /
+  `Reference (PDF)` entries work as before.
 
 ### Version 1.1.40
 
@@ -1595,7 +1620,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.40-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.41-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1603,8 +1628,16 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.40-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.41-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
+
+**PDF manuals (optional):** the installer, portable exe and web zip carry the Markdown manuals
+but not the PDF editions. Download `MultiGo-Neo-1.1.41-docs.zip` and extract its PDFs beside
+`MultiGo Neo.exe` (installed app), beside the portable exe, or beside `index.html` (browser
+build). **Help → README (PDF)**, **Features (PDF)**, **Tutorial (PDF)** and
+**Reference (PDF)** then open them. Without the archive, those entries offer to open the
+Releases page; **Help → Get PDF Manuals…** always opens it. The PDFs can also be opened
+directly from the archive.
 
 **Open SGF by double-clicking:** the installer registers the `.sgf` file association, so
 double-clicking an SGF in File Explorer launches MultiGo Neo and loads that file. If the app is
@@ -1654,6 +1687,10 @@ Chrome or Edge. No installation, no local server and no internet connection are 
 stylesheet, theme and script is referenced relatively inside the folder, and nothing is fetched
 at runtime.
 
+The PDF manuals are not copied into the folder or the web zip (they are several megabytes
+compared with about 1 MB for the app); they are written to the separate
+`release/MultiGo-Neo-<version>-docs.zip`.
+Extract that archive beside `index.html` to make the Help → PDF entries open their PDFs.
 Browser-only limits: GTP engines, native Open/Save dialogs, the `.sgf` Explorer association and
 the installers are Electron-only. Open/Save use the browser's file picker and downloads;
 settings, theme, recent files and layout live in the browser's `localStorage` for that folder.
@@ -1679,24 +1716,38 @@ packages.
 
 ### Documentation in the package
 
-Every distribution form carries the Markdown sources and their PDF editions at its root, so the
-manuals can be read offline:
+Every distribution form carries the Markdown sources at its root, so the manuals can be read
+offline with any text editor:
 
-- **`README.md` / `README.pdf`** — the full manual, menus, shortcuts and SGF details.
-- **`Features.md` / `Features.pdf`** — the tabulated feature register.
-- **`Tutorial.md` / `Tutorial.pdf`** — the beginner tutorial.
-- **`Reference.md` / `Reference.pdf`** — the command-by-command lookup reference.
+- **`README.md`** — the full manual, menus, shortcuts and SGF details.
+- **`Features.md`** — the tabulated feature register.
+- **`Tutorial.md`** — the beginner tutorial.
+- **`Reference.md`** — the command-by-command lookup reference.
 
 The installed app places them next to `MultiGo Neo.exe`; the portable build has them at the
-extracted app root; the web folder/zip has them beside `index.html`. Regenerate the PDFs after
-editing the Markdown with:
+extracted app root; the web folder/zip has them beside `index.html`.
+
+The print-ready PDF editions are no longer bundled. At their original full-resolution size
+they were about 35 MB — 97% of the web zip and a large share of the installer — so they ship
+as the optional `release/MultiGo-Neo-<version>-docs.zip` (built automatically by `dist:win`,
+`dist:mac`, `dist:linux` and `dist:web`; standalone command: `npm run docs:zip`). Its four
+PDFs are `README.pdf`, `Features.pdf`, `Tutorial.pdf` and `Reference.pdf`, plus
+`PDF-Manuals.txt` with the extraction instructions. Extract them beside `MultiGo Neo.exe`
+(installed app), beside the portable exe, or beside `index.html` (web build);
+**Help → README (PDF)** and friends then find them. Without the PDFs, those entries show a
+dialog offering the Releases page, and **Help → Get PDF Manuals…** opens it directly.
+
+Regenerate the PDFs after editing the Markdown with:
 
 ```powershell
 node scripts/build-docs-pdf.mjs
 ```
 
 The generator uses marked for Markdown and Chrome DevTools print-to-PDF, with A4 print CSS in
-`scripts/build-docs-pdf.mjs`.
+`scripts/build-docs-pdf.mjs`. Before printing, it replaces each large screenshot (in the live
+page only) with a canvas-generated JPEG at most 1200 px wide (quality 0.82), which cuts the
+four PDFs from ~35 MB to ~8.5 MB and the docs zip to ~6.4 MB. Then run `npm run docs:zip` (or
+any `dist*` command) to refresh the docs archive.
 
 ## Run
 
@@ -1728,9 +1779,10 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.40-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.40-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.40-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.41-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.41-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.41-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.41-docs.zip` — optional PDF manuals, with downscaled screenshots.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 

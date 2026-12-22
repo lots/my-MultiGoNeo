@@ -5,6 +5,7 @@
 //   node scripts/build-docs-pdf.mjs
 import fs from 'node:fs/promises'
 import { existsSync } from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { spawn, spawnSync } from 'node:child_process'
 
@@ -13,6 +14,13 @@ const chrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const port = 9371
 const documents = ['README.md', 'Features.md', 'Tutorial.md', 'Reference.md']
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+// The manuals embed ~60 full-resolution UI screenshots. Printed straight from
+// the PNGs they made the four PDFs ~35 MB. Before printing, each large image is
+// downscaled to this width and re-encoded as JPEG (in the headless Chrome page,
+// via canvas) so the PDFs stay sharp in print but a fraction of the size.
+const MAX_IMAGE_WIDTH = 1200
+const JPEG_QUALITY = 0.82
 
 const style = `
 <style>
@@ -57,6 +65,9 @@ const proc = spawn(chrome, [
   '--no-default-browser-check',
   `--remote-debugging-port=${port}`,
   '--remote-allow-origins=*',
+  // Let the page canvas read the local doc screenshots so they can be
+  // downscaled/re-encoded before printing.
+  '--allow-file-access-from-files',
   `--user-data-dir=${path.join(process.env.TEMP, `multigo-pdf-${Date.now()}`)}`,
   'about:blank',
 ], { stdio: 'ignore' })
@@ -127,19 +138,81 @@ try {
     await evaluate(`document.fonts ? document.fonts.ready.then(() => true) : true`)
     await sleep(300)
 
-    const result = await send('Page.printToPDF', {
-      printBackground: true,
-      preferCSSPageSize: true,
-      displayHeaderFooter: false,
-      marginTop: 0,
-      marginBottom: 0,
-      marginLeft: 0,
-      marginRight: 0,
-    })
-    await fs.writeFile(pdfPath, Buffer.from(result.data, 'base64'))
-    await fs.rm(htmlPath, { force: true })
-    const size = (await fs.stat(pdfPath)).size
-    console.log(`Wrote ${pdfPath} (${size.toLocaleString()} bytes)`)
+    // Downscale/re-encode the large screenshots before printing. They are
+    // replaced in the live page only; the Markdown files keep their originals.
+    const assetsDir = await fs.mkdtemp(path.join(os.tmpdir(), 'multigo-pdf-assets-'))
+    try {
+      const optimized = await evaluate(`(() => {
+        const maxWidth = ${MAX_IMAGE_WIDTH};
+        const quality = ${JPEG_QUALITY};
+        const seen = new Set();
+        const converted = [];
+        for (const image of document.images) {
+          const src = image.getAttribute('src');
+          if (!src || src.startsWith('data:') || seen.has(src)) continue;
+          seen.add(src);
+          if (!image.complete || image.naturalWidth <= 400) continue; // keep icons and tiny images
+          const scale = Math.min(1, maxWidth / image.naturalWidth);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const context = canvas.getContext('2d');
+          context.fillStyle = '#ffffff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          converted.push({
+            src,
+            from: [image.naturalWidth, image.naturalHeight],
+            to: [canvas.width, canvas.height],
+            dataUrl: canvas.toDataURL('image/jpeg', quality),
+          });
+        }
+        return converted;
+      })()`)
+
+      const replacements = {}
+      for (let index = 0; index < optimized.length; index += 1) {
+        const item = optimized[index]
+        const target = path.join(assetsDir, `image-${String(index + 1).padStart(2, '0')}.jpg`)
+        await fs.writeFile(target, Buffer.from(item.dataUrl.slice(item.dataUrl.indexOf(',') + 1), 'base64'))
+        replacements[item.src] = `file:///${target.replaceAll('\\', '/')}`
+      }
+      if (optimized.length > 0) {
+        await evaluate(`(async () => {
+          const replacements = ${JSON.stringify(replacements)};
+          const pending = [];
+          for (const image of document.images) {
+            const src = image.getAttribute('src');
+            if (!Object.prototype.hasOwnProperty.call(replacements, src)) continue;
+            pending.push(new Promise((resolve) => {
+              image.addEventListener('load', resolve, { once: true });
+              image.addEventListener('error', resolve, { once: true });
+              image.src = replacements[src];
+            }));
+          }
+          await Promise.all(pending);
+          return pending.length;
+        })()`)
+        await sleep(200)
+      }
+
+      const result = await send('Page.printToPDF', {
+        printBackground: true,
+        preferCSSPageSize: true,
+        displayHeaderFooter: false,
+        marginTop: 0,
+        marginBottom: 0,
+        marginLeft: 0,
+        marginRight: 0,
+      })
+      await fs.writeFile(pdfPath, Buffer.from(result.data, 'base64'))
+      const size = (await fs.stat(pdfPath)).size
+      const imagesNote = optimized.length ? `, ${optimized.length} images optimised` : ''
+      console.log(`Wrote ${pdfPath} (${size.toLocaleString()} bytes${imagesNote})`)
+    } finally {
+      await fs.rm(assetsDir, { recursive: true, force: true })
+      await fs.rm(htmlPath, { force: true })
+    }
   }
   ws.close()
 } finally {

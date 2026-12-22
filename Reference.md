@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.40</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.41</span>
 
-**Last updated 2026-12-21**
+**Last updated 2026-12-22**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -113,7 +113,8 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 | Move Numbers | None, All, Last 10/25/50, Custom… |
 | Numbering | Game Start or Variation Start |
 | Show Toolbar | Hide/show the main toolbar; the choice is remembered and the workspace reclaims the height |
-| **Board Display** submenu | Show Next Moves, Show Sibling Variations, Show Go Bowls, Show Edit Comment |
+| **Board Display** submenu | Show Next Moves, Show Sibling Variations, Show Go Bowls, Show Edit Comment, Show Mini Goban |
+| Show Mini Goban | Hover or focus a Game Tree node or Variations row for a floating board preview of that position; default `Ctrl+Shift+M`; current node stays unchanged |
 | **Board** submenu | Rotate Clockwise, Flip Horizontally/Vertically, Reset Board (`G`), Swap Player Sides |
 | **Zoom** submenu | Zoom In, Zoom Out, Reset Zoom |
 | Toggle Full Screen | `F11` |
@@ -134,7 +135,8 @@ Engines are external programs (GNU Go, KataGo). Each window starts its own engin
 
 | Command | Description |
 |---|---|
-| Preferences… | Single dialog with Board, Stones, Markers & Numbers, Other (Responsive Layout and title settings), Traverse and Edit categories |
+| Preferences… | Single dialog with Board, Stones, Markers & Numbers, Other (Responsive Layout and title settings), Traverse, Edit and Shortcuts categories |
+| Preferences → Shortcuts | Rebind 22 menu commands; click a shortcut, press keys, clear with Backspace, cancel with Escape, search, reset one/all; conflicts and reserved keys are rejected |
 | Customize Toolbar → Main Toolbar… | Checklist of Main-toolbar buttons |
 | Customize Toolbar → Edit Toolbar… | Checklist of Edit-toolbar buttons |
 | Customize Toolbar → Option Toolbar… | Checklist of Option-toolbar buttons |
@@ -172,10 +174,11 @@ commands remain available.
 
 | Command | Description |
 |---|---|
-| README (PDF) | Opens `README.pdf` |
-| Features (PDF) | Opens `Features.pdf` |
-| Tutorial (PDF) | Opens `Tutorial.pdf` |
-| Reference (PDF) | Opens `Reference.pdf` |
+| README (PDF) | Opens `README.pdf` when the optional PDF manuals have been extracted beside the app, the portable exe or `index.html`; otherwise offers the Releases page |
+| Features (PDF) | Opens `Features.pdf` under the same conditions |
+| Tutorial (PDF) | Opens `Tutorial.pdf` under the same conditions |
+| Reference (PDF) | Opens `Reference.pdf` under the same conditions |
+| Get PDF Manuals… | Opens the Releases page where `MultiGo-Neo-<version>-docs.zip` is published |
 | Keyboard Shortcuts | `F1` quick shortcut sheet |
 | About MultiGo Neo | Version, build and credits |
 
@@ -211,6 +214,7 @@ commands remain available.
 | Save board as picture / Quit | `Ctrl+Q` / `Ctrl+Shift+Q` |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Shift+Z` |
 | Edit mode | `Ctrl+E` |
+| Show Mini Goban | `Ctrl+Shift+M` |
 | Node name editor | `F2` |
 | Parent / first child | `↑` / `↓` |
 | Previous / next sibling branch | `←` / `→` |
@@ -232,7 +236,10 @@ commands remain available.
 | Keyboard shortcuts sheet | `F1` |
 
 The full list, including toolbar accelerators, is in the in-app **Help → Keyboard Shortcuts**
-sheet.
+sheet. The 22 menu-command shortcuts shown above (New Game through Show Mini Goban) can be
+customized under **Options → Preferences… → Shortcuts**; navigation, typing, function-key and
+tool shortcuts remain fixed. Custom bindings update menu and Help labels, persist in settings and
+reject duplicates/reserved combinations.
 
 ---
 
@@ -240,7 +247,7 @@ sheet.
 
 | UI | What it does |
 |---|---|
-| **Preferences** | Board (theme, brightness, coordinates, default size, fast-step count), Stones (texture), Markers & Numbers, Other (Responsive Layout, title result), Traverse (sounds, autoplay, variation preference), Edit (komi, White first, right-click undo, Read Only, SGF size limit) |
+| **Preferences** | Board (theme, brightness, coordinates, default size, fast-step count), Stones (texture), Markers & Numbers, Other (Responsive Layout, title result), Traverse (sounds, autoplay, variation preference), Edit (komi, White first, right-click undo, Read Only, SGF size limit), Shortcuts (rebindable menu commands) |
 | **Info** | Game Information fields: players, ranks, teams, komi, handicap, result, rules, date, time limit (`TM`, seconds) |
 | **Comment** | Markdown editor with rendered preview and A−/A+ display size |
 | **Engine** | Engine selector, Attach/Detach, Manage, Generate Move, Analysis, console |

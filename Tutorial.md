@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Beginner Tutorial <span class="doc-version">Version 1.1.40</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Beginner Tutorial <span class="doc-version">Version 1.1.41</span>
 
 **About 10 minutes · no Go experience required**
 
@@ -164,7 +164,11 @@ The dialog remembers your last selection and folder next time.
 | Edit mode | `Ctrl+E` |
 | Score / Estimate | `Ctrl+Shift+R` / `Ctrl+Shift+E` |
 | Export picture | `Ctrl+Q` |
+| Show / hide mini goban preview | `Ctrl+Shift+M` or View → Board Display → Show Mini Goban |
+| Customize menu shortcuts | Options → Preferences… → Shortcuts |
 | Full screen | `F11` |
+
+For a quick look at another branch without leaving your current move, hover or focus a node in the **Game Tree** or a row in **Variations**. A small floating goban shows that position with the latest move ringed in red; move the pointer away or press `Escape` to close it. Turn the preview on or off with **View → Board Display → Show Mini Goban** or `Ctrl+Shift+M`. To change any of the 22 menu-command shortcuts, open **Options → Preferences… → Shortcuts**, click a shortcut, press the new combination and choose **OK**.
 
 ---
 
@@ -172,7 +176,7 @@ The dialog remembers your last selection and folder next time.
 
 | Problem | What to do |
 |---|---|
-| The board is very small and panels are huge | Narrow the window to use the portrait layout, or drag the dividers; **View → Responsive Layout** controls this. |
+| The board is very small and panels are huge | Narrow the window to use the portrait layout, or drag the dividers; **Options → Preferences… → Other → Responsive Layout** controls this. |
 | Bowls are missing | They appear for Japanese rules during play and are hidden in Chinese rules or very narrow panes. |
 | The Engine tab is empty | GTP engines are external: install GNU Go or KataGo, then use **Engine → Manage Engines…**. |
 | I installed a new version | The installer upgrades the existing app and keeps your settings; it does not keep the old version installed. Use the portable build or web folder to keep two versions side by side. |

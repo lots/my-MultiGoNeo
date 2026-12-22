@@ -13,7 +13,13 @@ const pkg = require('./package.json')
 
 // Manual, feature register and beginner tutorial, copied to the install root so
 // they are available offline beside MultiGo Neo.exe.
-const documentationFiles = ['README.md', 'Features.md', 'Tutorial.md', 'Reference.md', 'MultiGo-Neo-icon.png', 'README.pdf', 'Features.pdf', 'Tutorial.pdf', 'Reference.pdf']
+//
+// The PDF print editions are deliberately NOT copied: they are a multi-MB
+// optional download, far bigger than the ~1 MB web build (at full resolution
+// they were ~35 MB). They are published as the separate MultiGo-Neo-<version>-docs.zip (see
+// afterAllArtifactBuild below) and the Help menu opens them when that archive
+// is extracted beside the app. The Markdown manuals stay bundled.
+const documentationFiles = ['README.md', 'Features.md', 'Tutorial.md', 'Reference.md', 'MultiGo-Neo-icon.png']
   .filter((file) => fs.existsSync(path.join(__dirname, file)))
 
 // Local SGF study records. The folder is git-ignored, so a clean clone or CI
@@ -47,6 +53,14 @@ module.exports = {
     // packaged app loads resources/app.asar instead.
     const stub = path.join(context.appOutDir, 'resources', 'default_app.asar')
     fs.rmSync(stub, { force: true })
+  },
+  async afterAllArtifactBuild(buildResult) {
+    // Attach the optional PDF manuals as their own download. Returning the path
+    // lets electron-builder publish it alongside the installer, portable exe
+    // and web zip.
+    const { buildDocsArchive } = await import('./scripts/build-docs-archive.mjs')
+    const docs = await buildDocsArchive({ root: __dirname, outDir: buildResult.outDir, version: pkg.version })
+    return [docs.zipPath]
   },
   async beforeBuild() {
     const runtimeDependencies = Object.keys(pkg.dependencies || {})

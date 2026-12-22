@@ -15,6 +15,9 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'electron-builder.config.js'
+      - 'scripts/build-docs-archive.mjs'
+      - 'scripts/build-web-portable.mjs'
+      - 'scripts/zip-lib.mjs'
       - '.github/workflows/windows-build.yml'
 
 jobs:
@@ -45,6 +48,7 @@ jobs:
           name: MultiGo-Neo-windows-x64
           path: |
             release/*.exe
+            release/*-docs.zip
             release/win-unpacked/MultiGo Neo.exe
           if-no-files-found: error
           retention-days: 30
