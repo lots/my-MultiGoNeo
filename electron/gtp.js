@@ -78,7 +78,10 @@ class GtpSession extends EventEmitter {
       const commandLine = [this.path, ...this.args].map(quote).join(' ');
       return {
         file: process.env.ComSpec || 'cmd.exe',
-        args: ['/d', '/s', '/c', quote(commandLine)],
+        // `cmd /s /c` strips the outer pair of quotes. Wrap the complete
+        // command line once rather than escaping the path's own quotes; the
+        // latter breaks installed paths containing spaces (e.g. "MultiGo Neo").
+        args: ['/d', '/s', '/c', `"${commandLine}"`],
         windowsVerbatimArguments: true,
       };
     }

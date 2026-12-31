@@ -213,8 +213,23 @@ function testSyncCommands() {
   );
 }
 
+function testCmdQuotingWithSpaces() {
+  if (process.platform !== 'win32') return;
+  const session = new GtpSession({
+    path: 'C:\\Program Files\\MultiGo Neo\\resources\\engines\\gnugo.cmd',
+  });
+  const command = session._spawnCommand();
+  assert.equal(command.file, process.env.ComSpec || 'cmd.exe');
+  assert.equal(
+    command.args[3],
+    '""C:\\Program Files\\MultiGo Neo\\resources\\engines\\gnugo.cmd""',
+    'a .cmd path with spaces must be wrapped once around the complete command line',
+  );
+}
+
 async function main() {
   await testSplitArgs();
+  testCmdQuotingWithSpaces();
   await testSession();
   testSyncCommands();
   console.log('GTP tests passed.');
