@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.42</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Feature Register <span class="doc-version">Version 1.1.43</span>
 
-**Updated:** 2026-12-31 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.42](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.42)
+**Updated:** 2026-12-31 · **Repository:** [lots/my-MultiGoNeo](https://github.com/lots/my-MultiGoNeo) · **Latest release:** [v1.1.43](https://github.com/lots/my-MultiGoNeo/releases/tag/v1.1.43)
 
 This document tabulates every direct feature request captured during the project's working
 sessions, what was delivered, and when it first shipped. A second section lists the notable
@@ -10,9 +10,9 @@ full manual live in [README.md](README.md).
 **Status key:** ✅ released · 🧪 verified in source and covered by a check · 📦 packaged in the
 installer, portable build and web zip.
 
-> **Latest (1.1.42): KataGo 1.18.2 CUDA is the fourth default engine.** GNU Go 3.8, Fuego 1.1 and
-> Pachi 12.50 remain alongside it. The 1.1.41 mini goban, shortcut customization and optional PDF
-> manual features remain.
+> **Latest (1.1.43): Engine launch fix for paths containing spaces.** GNU Go and KataGo now
+> attach from the standard installed `MultiGo Neo\resources\engines` location; the previous 1.1.42
+> KataGo addition and 1.1.41 mini goban/shortcut/PDF features remain.
 >
 > **1.1.41:** **Mini goban branch preview, customizable shortcuts and optional PDF manuals.**
 > Hover or focus a Game Tree node or Variations row for a floating board preview; rebind 22 menu
@@ -55,7 +55,7 @@ installer, portable build and web zip.
 | 28 | Put **Rotate / Flip / Reset** on the View toolbar and expose them in Customize Toolbar. | View toolbar has Zoom Out/In, Rotate CW, Flip H, Flip V, Reset Board and Full Screen; the View Toolbar checklist lists all seven and persists visibility. | ✅🧪📦 | 1.1.28 |
 | 24 | Where a function duplicates an **Advanced** command elsewhere, keep Advanced and remove the duplicate. | Removed Edit → Cut All After/Shift Variation/Clear Node Markup/Copy SGF/Paste SGF and Tools → Copy SGF/Load SGF. Advanced retains Delete All After Current, Move Branch Up/Down, Clear Node Markup and Copy/Paste SGF. | ✅🧪📦 | 1.1.24 |
 | 26 | Add a **Hor./Ver.** switch under View to toggle horizontal or vertical display layout. | View → Hor./Ver. forces vertical (board top/Sidebar below) or horizontal (board left/Sidebar right), persists the choice, and marking Responsive Layout returns to automatic orientation. | ✅🧪📦 | 1.1.29 |
-| 27 | Put the app icon and a prominent version number in each documentation title. | README, Features, Tutorial and Reference headings start with the 32px app icon and end with “Version 1.1.42”; PDFs embed the icon. | ✅🧪📦 | 1.1.29 |
+| 27 | Put the app icon and a prominent version number in each documentation title. | README, Features, Tutorial and Reference headings start with the 32px app icon and end with “Version 1.1.43”; PDFs embed the icon. | ✅🧪📦 | 1.1.29 |
 | 29 | Put **View → Hor./Ver.** on the View toolbar and in **Options → Customize Toolbar → View Toolbar**. | The new toolbar button follows Full Screen and uses the Toggle_layout-derived SVG; its pressed state follows vertical/horizontal layout and it can be hidden/restored in the View Toolbar checklist. | ✅🧪📦 | 1.1.30 |
 | 30 | Keep the **BLACK/WHITE** seat labels and each player's bowl fixed when the goban is flipped or rotated; place the bowl at each player's lower-right hand. | `positionBowls()` is now seat-only: flips and rotation redraw the board but never mirror or relocate the labels or bowls; the bottom bowl stays lower-right and the top bowl beside the top edge. | ✅🧪📦 | 1.1.31 |
 | 31 | On phones and very narrow browser windows, switch the menu bar and toolbar automatically to one-line scrolling mode to maximize the goban. | At ≤820 px both bars force Scrolling mode, each exactly one row high with horizontal scrolling; the manual toggle is disabled there. Wider windows keep the remembered wrap/scroll choice. | ✅🧪📦 | 1.1.32 |
@@ -84,6 +84,7 @@ installer, portable build and web zip.
 | 54 | Add a shortcut customization screen under Preferences. | Options → Preferences… → Shortcuts lists 22 menu commands; capture, search, clear, reset, duplicate/reserved validation, dynamic menu/help labels and persistence. | ✅🧪📦 | 1.1.41 |
 | 55 | Keep PDF manuals optional to shrink downloads. | PDF editions ship in a separate docs.zip with downscaled screenshots; Markdown manuals remain bundled; Help → Get PDF Manuals opens Releases and missing-PDF entries explain where to extract them. | ✅🧪📦 | 1.1.41 |
 | 56 | Add KataGo as the fourth configured engine. | Default engines list GNU Go 3.8, Fuego 1.1, Pachi 12.50 and KataGo 1.18.2 CUDA via katago.cmd with model b28fd3.bin.gz; GTP handshake verified (protocol_version 2). | ✅🧪📦 | 1.1.42 |
+| 57 | Fix GTP `.cmd` engines exiting with code 1 from the installed app. | Corrected cmd.exe quoting for paths containing spaces (e.g. `MultiGo Neo\resources\engines\gnugo.cmd`); GNU Go name/boardsize/genmove and KataGo name/rectangular boardsize/genmove verified through the app's GTP controller; regression test added. | ✅🧪📦 | 1.1.43 |
 
 ### 1.1 Request notes
 
