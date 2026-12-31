@@ -21,6 +21,13 @@
       "path": "pachi.cmd",
       "args": "",
       "commands": ""
+    },
+    {
+      "id": "katago",
+      "name": "KataGo 1.18.2 CUDA",
+      "path": "katago.cmd",
+      "args": "",
+      "commands": ""
     }
   ]
 }

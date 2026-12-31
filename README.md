@@ -1,4 +1,4 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.41</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo <span class="doc-version">Version 1.1.42</span>
 
 MultiGo Neo is a **tree-based Go SGF editor/player** for the desktop. Its functional
 reference is [`lots/my-Sabaki`](https://github.com/lots/my-Sabaki) — a study fork of
@@ -21,7 +21,8 @@ list**, compact **pass** nodes in the game tree and the **四4** coordinate syst
 Options menus now use compact dropdowns, and the toolbar **Coords / Nums** labels are white and
 bold when active, dimmed when off.
 
-The **1.1.41 build** adds a hover/focus **mini goban preview** for Game Tree nodes and
+The **1.1.42 build** adds **KataGo 1.18.2 CUDA** as the fourth configured engine alongside
+GNU Go 3.8, Fuego 1.1 and Pachi 12.50. The **1.1.41 build** adds a hover/focus **mini goban preview** for Game Tree nodes and
 Variations rows, customizable **menu shortcuts** under Preferences, and optional PDF manuals as
 a separate docs archive. The **1.1.40 build** adds **View → Minimum Layout**, makes **Reset Panel Layout** restore the full
 workspace preset, and moves **Responsive Layout** to **Options → Preferences → Other**. The
@@ -85,6 +86,17 @@ boards [below](#board-themes-and-responsive-layout).
 ![MultiGo Neo with a variation tree and the five-stone setup](preview/preview.png)
 
 ## What is implemented
+
+### Version 1.1.42
+
+Released 2026-12-31. The Windows artifacts are `MultiGo-Neo-1.1.42-setup.exe` and
+`MultiGo-Neo-1.1.42-portable.exe`, plus `MultiGo-Neo-1.1.42-web.zip` for the browser build.
+The optional PDF manuals are published separately as `MultiGo-Neo-1.1.42-docs.zip`.
+
+- **KataGo 1.18.2 CUDA as the fourth engine** — the default `engines/engines.json` now lists
+  GNU Go 3.8, Fuego 1.1, Pachi 12.50 and KataGo 1.18.2 CUDA. The KataGo entry uses `katago.cmd`
+  with model `b28fd3.bin.gz`; its GTP handshake reports KataGo 1.18.2, protocol version 2.
+  KataGo supports `kata-analyze`; the 19×19 model is the intended analysis engine.
 
 ### Version 1.1.41
 
@@ -1620,7 +1632,7 @@ normal interactive desktop terminal.
 MultiGo Neo ships as a normal Windows application — no Node.js, no internet connection and
 no Microsoft Store required.
 
-1. Download **`MultiGo-Neo-1.1.41-setup.exe`** from the
+1. Download **`MultiGo-Neo-1.1.42-setup.exe`** from the
    [Releases page](https://github.com/lots/my-MultiGoNeo/releases), or build it yourself
    (see *Standalone build* below).
 2. Run the installer. It is per-user by default, so it does not ask for administrator
@@ -1628,11 +1640,11 @@ no Microsoft Store required.
    entry.
 3. Launch **MultiGo Neo** from the shortcut.
 
-`MultiGo-Neo-1.1.41-portable.exe` is the same app as a single portable executable — copy it
+`MultiGo-Neo-1.1.42-portable.exe` is the same app as a single portable executable — copy it
 to a USB stick and run it; nothing is installed.
 
 **PDF manuals (optional):** the installer, portable exe and web zip carry the Markdown manuals
-but not the PDF editions. Download `MultiGo-Neo-1.1.41-docs.zip` and extract its PDFs beside
+but not the PDF editions. Download `MultiGo-Neo-1.1.42-docs.zip` and extract its PDFs beside
 `MultiGo Neo.exe` (installed app), beside the portable exe, or beside `index.html` (browser
 build). **Help → README (PDF)**, **Features (PDF)**, **Tutorial (PDF)** and
 **Reference (PDF)** then open them. Without the archive, those entries offer to open the
@@ -1779,10 +1791,10 @@ npm run dist:win   # NSIS installer + portable exe in release/
 
 Artifacts:
 
-- `release/MultiGo-Neo-1.1.41-setup.exe` — NSIS installer (per-user, selectable folder).
-- `release/MultiGo-Neo-1.1.41-portable.exe` — single-file portable build.
-- `release/MultiGo-Neo-1.1.41-web.zip` — portable web build, written by `npm run dist:web`.
-- `release/MultiGo-Neo-1.1.41-docs.zip` — optional PDF manuals, with downscaled screenshots.
+- `release/MultiGo-Neo-1.1.42-setup.exe` — NSIS installer (per-user, selectable folder).
+- `release/MultiGo-Neo-1.1.42-portable.exe` — single-file portable build.
+- `release/MultiGo-Neo-1.1.42-web.zip` — portable web build, written by `npm run dist:web`.
+- `release/MultiGo-Neo-1.1.42-docs.zip` — optional PDF manuals, with downscaled screenshots.
 - `README.md`, `Features.md`, `Tutorial.md`, `Reference.md` — also copied to the install root and web folder.
 - `release/win-unpacked/MultiGo Neo.exe` — unpacked application.
 

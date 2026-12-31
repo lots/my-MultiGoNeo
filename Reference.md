@@ -1,6 +1,6 @@
-# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.41</span>
+# ![MultiGo Neo app icon](MultiGo-Neo-icon.png) MultiGo Neo — Reference <span class="doc-version">Version 1.1.42</span>
 
-**Last updated 2026-12-22**
+**Last updated 2026-12-31**
 
 This is the lookup document for every user-invokable command in MultiGo Neo: menu items,
 toolbar buttons, mouse actions, shortcuts, dialogs and special modes. For a guided introduction
@@ -102,7 +102,7 @@ session; preferences, recents and layout are shared.
 | Analysis | Toggles streaming analysis (win rate, score lead, candidates, board overlay) |
 | GTP Console… | Docked console for raw GTP commands and replies |
 
-Engines are external programs (GNU Go, KataGo). Each window starts its own engine session.
+Engines are external programs. The default configuration lists four: **GNU Go 3.8**, **Fuego 1.1**, **Pachi 12.50** and **KataGo 1.18.2 CUDA** (`katago.cmd`, model `b28fd3.bin.gz`). Each window starts its own engine session. GNU Go, Fuego and Pachi play moves; KataGo also supports `kata-analyze` for analysis and candidate overlays.
 
 ### 2.5 View
 

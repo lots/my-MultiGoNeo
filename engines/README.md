@@ -57,9 +57,10 @@ edit the matching `.cmd`.
 | `args` | Extra command-line arguments, passed after the shim's own arguments. |
 | `commands` | Optional `;`-separated GTP commands sent right after attaching (e.g. `komi 7.5; boardsize 19`). |
 
-The three default entries are the ones tested with Sabaki on this device:
-GNU Go 3.8, Fuego 1.1 and Pachi 12.50. None of them implements `kata-analyze`,
-so the Analysis checkbox stays disabled for them; they play and generate moves.
+The four default entries are the ones configured for this device:
+GNU Go 3.8, Fuego 1.1, Pachi 12.50 and KataGo 1.18.2 CUDA (using model `b28fd3.bin.gz`
+through `katago.cmd`). GNU Go, Fuego and Pachi implement no `kata-analyze`, so the Analysis
+checkbox stays disabled for them; they play and generate moves. KataGo supports analysis.
 
 Add more engines by adding a shim and an entry, or through **Manage Engines…**.
 That dialog reads the JSON when it opens and writes it when you press **Save**, so
